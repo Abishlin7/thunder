@@ -460,9 +460,10 @@
         }
 
         @media (max-width: 900px) {
-            .mobile-toggle { display: inline-flex; }
-            .sidebar { transform: translateX(-100%); }
+            .mobile-toggle { display: inline-flex; position: relative; z-index: 120; }
+            .sidebar { transform: translateX(-100%); z-index: 115; }
             .sidebar.open { transform: translateX(0); }
+            .sidebar-backdrop { z-index: 110; }
             .main-content { margin-left: 0; }
             .grid-2 { grid-template-columns: 1fr; }
             .hero-banner { flex-direction: column; align-items: flex-start; }
@@ -487,7 +488,16 @@
             th, td { padding: 0.65rem 0.7rem; font-size: 0.8rem; }
             .modal-box { padding: 1.1rem; }
             #toast-container { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; max-width: none; }
-            .login-form-area { padding: 1.2rem 1.05rem; }
+            #login-screen { justify-content: center; align-items: center; padding: 1.25rem; background: radial-gradient(circle at 50% 18%, rgba(160, 32, 240, 0.34), rgba(6, 3, 18, 0.98) 72%); }
+            .login-race-canvas { display: none !important; }
+            .login-form-area { width: 100%; max-width: 390px; padding: 1.5rem 1.25rem; }
+        }
+
+        .zone-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .zone-card {
@@ -497,20 +507,6 @@
             overflow: hidden;
             cursor: pointer;
             transition: var(--transition);
-        }
-        .zone-card:hover { transform: translateY(-3px); border-color: var(--accent-cyan); }
-        .zone-art { height: 120px; overflow: hidden; }
-        .zone-meta { padding: 0.85rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-        .zone-title { font-weight: 700; font-size: 0.95rem; }
-        .zone-subtitle { font-size: 0.78rem; color: #f472b6; }
-        .zone-subtitle.purple { color: #c084fc; }
-        .zone-subtitle.blue { color: #38bdf8; }
-
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.15rem;
-            margin-bottom: 1.5rem;
         }
 
         .kpi-card {
@@ -742,8 +738,8 @@
         .toast.error { border-color: #f43f5e; }
 
         @media (max-width: 900px) {
-            .mobile-toggle { display: inline-flex; }
-            .sidebar { transform: translateX(-100%); }
+            .mobile-toggle { display: inline-flex; position: relative; z-index: 120; }
+            .sidebar { transform: translateX(-100%); z-index: 115; }
             .sidebar.open { transform: translateX(0); }
             .main-content { margin-left: 0; }
             .grid-2 { grid-template-columns: 1fr; }
@@ -2083,7 +2079,7 @@
                 const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
                 lastTime = now;
 
-                if (loginScreen.style.display !== 'none') {
+                if (loginScreen.style.display !== 'none' && window.innerWidth >= 1024) {
                     ctx.clearRect(0, 0, width, height);
 
                     ctx.save();
@@ -2192,6 +2188,8 @@
                     const stateMsg = gameState === 'GAMEOVER' ? 'GAME OVER • CLICK / R TO RESTART' : 'SWIPE TO SLICE • AVOID ✕';
                     ctx.fillText(`FRUIT CUTTER  •  SCORE ${score}  •  BEST ${bestScore}  •  ${hearts}  •  ${stateMsg}`, arenaLeft + 26, 55);
                     ctx.restore();
+                } else if (loginScreen.style.display !== 'none') {
+                    ctx.clearRect(0, 0, width, height);
                 }
 
                 requestAnimationFrame(loop);

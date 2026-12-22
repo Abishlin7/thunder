@@ -43,11 +43,20 @@
             --neon-cyan: #00e5ff;
         }
 
+        /* =========================================
+           2. RESET & BASE STYLES
+           ========================================= */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Inter', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         body {
@@ -60,7 +69,6 @@
             animation: ambientShift 14s ease-in-out infinite alternate;
             color: var(--text-primary);
             min-height: 100vh;
-            overflow-x: hidden;
             position: relative;
         }
 
@@ -93,6 +101,9 @@
             animation: thunderFlash 7.2s ease-in-out infinite;
         }
 
+        /* =========================================
+           3. ANIMATIONS
+           ========================================= */
         @keyframes patternDrift {
             0% { transform: translate3d(0, 0, 0) scale(1); }
             50% { transform: translate3d(-24px, 24px, 0) scale(1.04); }
@@ -121,7 +132,7 @@
 
         @keyframes kenBurns2D {
             0% { transform: scale(1) translate3d(0, 0, 0); }
-            100% { transform: scale(1.09) translate3d(-2%, -2%, 0); }
+            100% { transform: scale(1.08) translate3d(-1.5%, -1.5%, 0); }
         }
 
         @keyframes floatY {
@@ -144,24 +155,37 @@
             50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.9)); }
         }
 
+        @keyframes sidebarNeonGlow {
+            0% {
+                border-right-color: rgba(236, 72, 153, 0.68);
+                box-shadow: inset -1px 0 20px rgba(236, 72, 153, 0.26), 6px 0 36px rgba(236, 72, 153, 0.22);
+            }
+            50% {
+                border-right-color: rgba(168, 85, 247, 0.82);
+                box-shadow: inset -1px 0 22px rgba(168, 85, 247, 0.32), 6px 0 42px rgba(168, 85, 247, 0.28);
+            }
+            100% {
+                border-right-color: rgba(56, 189, 248, 0.78);
+                box-shadow: inset -1px 0 22px rgba(56, 189, 248, 0.32), 6px 0 42px rgba(56, 189, 248, 0.26);
+            }
+        }
+
+        @keyframes playingPulse {
+            0% { transform: translateY(-2px); box-shadow: 0 0 18px rgba(56, 189, 248, 0.45); }
+            100% { transform: translateY(-6px); box-shadow: 0 0 36px rgba(236, 72, 153, 0.65); }
+        }
+
         .anim-float { animation: floatY 3.6s ease-in-out infinite; }
         .anim-pulse { animation: pulseGlow 2.2s ease-in-out infinite; }
         .anim-neon-line { animation: neonPulseLine 2.8s ease-in-out infinite; }
 
-        .nav-thumb-svg {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            flex-shrink: 0;
-            border: 1px solid rgba(244, 114, 182, 0.55);
-            background: #14082e;
-            overflow: hidden;
-        }
-
+        /* =========================================
+           4. LOGIN SCREEN
+           ========================================= */
         #login-screen {
             position: fixed;
             inset: 0;
-            background: #060312;
+            background: radial-gradient(circle at 20% 20%, rgba(160, 32, 240, 0.24), #060312 65%);
             display: flex;
             align-items: center;
             justify-content: flex-end;
@@ -184,25 +208,29 @@
         .login-form-area {
             position: relative;
             z-index: 2;
-            width: 350px;
+            width: 370px;
             max-width: 100%;
-            padding: 1.5rem 1.45rem;
+            padding: 1.75rem 1.55rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
             background: rgba(14, 6, 30, 0.9);
             backdrop-filter: blur(16px);
             border: 1.5px solid rgba(236, 72, 153, 0.72);
-            border-radius: 12px;
+            border-radius: 14px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(56, 189, 248, 0.25);
         }
 
+        /* =========================================
+           5. TYPOGRAPHY & HEADINGS
+           ========================================= */
         .login-form-area h1,
         #page-title,
         .card-title,
         .domain-banner-overlay h3,
         .zone-title,
-        .modal-box h3 {
+        .modal-box h3,
+        .hero-banner h1 {
             font-family: 'Orbitron', 'Inter', sans-serif !important;
             font-weight: 800;
             letter-spacing: 0.05em;
@@ -211,23 +239,6 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-shadow: 0 0 18px rgba(0, 229, 255, 0.22);
-        }
-
-        .nav-label {
-            font-family: 'Orbitron', 'Inter', sans-serif;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #c084fc;
-            padding: 0.75rem 0.65rem 0.35rem;
-        }
-
-        .nav-btn {
-            font-family: 'Orbitron', 'Inter', sans-serif;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            font-size: 0.76rem;
         }
 
         .kpi-value,
@@ -249,11 +260,20 @@
             text-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
         }
 
-        .btn,
-        .badge,
-        th {
+        .btn, .badge, th {
             font-family: 'Orbitron', 'Inter', sans-serif;
             letter-spacing: 0.05em;
+        }
+
+        /* =========================================
+           6. SIDEBAR & APP LAYOUT
+           ========================================= */
+        #app-wrapper {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            z-index: 2;
         }
 
         .sidebar {
@@ -264,9 +284,6 @@
                 linear-gradient(180deg, #070412 0%, #0f0724 52%, #060b1f 100%);
             border-right: 1.5px solid rgba(139, 92, 246, 0.55);
             backdrop-filter: blur(18px);
-            box-shadow:
-                inset -1px 0 20px rgba(139, 92, 246, 0.22),
-                8px 0 38px rgba(4, 7, 20, 0.88);
             display: flex;
             flex-direction: column;
             position: fixed;
@@ -274,28 +291,23 @@
             bottom: 0;
             left: 0;
             z-index: 100;
-            transition: var(--transition);
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
             animation: sidebarNeonGlow 4.6s ease-in-out infinite alternate;
-        }
-
-        @keyframes sidebarNeonGlow {
-            0% {
-                border-right-color: rgba(236, 72, 153, 0.68);
-                box-shadow: inset -1px 0 20px rgba(236, 72, 153, 0.26), 6px 0 36px rgba(236, 72, 153, 0.22);
-            }
-            50% {
-                border-right-color: rgba(168, 85, 247, 0.82);
-                box-shadow: inset -1px 0 22px rgba(168, 85, 247, 0.32), 6px 0 42px rgba(168, 85, 247, 0.28);
-            }
-            100% {
-                border-right-color: rgba(56, 189, 248, 0.78);
-                box-shadow: inset -1px 0 22px rgba(56, 189, 248, 0.32), 6px 0 42px rgba(56, 189, 248, 0.26);
-            }
         }
 
         .sidebar-header {
             padding: 1.25rem 1.25rem 1rem;
             border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-label {
+            font-family: 'Orbitron', 'Inter', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c084fc;
+            padding: 0.75rem 0.65rem 0.35rem;
         }
 
         .nav-menu {
@@ -307,17 +319,31 @@
             flex: 1;
         }
 
+        .nav-thumb-svg {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            border: 1px solid rgba(244, 114, 182, 0.55);
+            background: #14082e;
+            overflow: hidden;
+        }
+
         .nav-btn {
             display: flex;
             align-items: center;
             gap: 0.7rem;
             width: 100%;
-            padding: 0.62rem 0.75rem;
+            padding: 0.65rem 0.75rem;
             border-radius: var(--radius-sm);
             border: 1px solid transparent;
             background: transparent;
             color: var(--text-secondary);
+            font-family: 'Orbitron', 'Inter', sans-serif;
             font-weight: 600;
+            font-size: 0.74rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
             cursor: pointer;
             text-align: left;
             transition: var(--transition);
@@ -336,22 +362,25 @@
             box-shadow: 0 0 20px rgba(139, 92, 246, 0.32);
         }
 
-        #app-wrapper {
-            display: none;
-            min-height: 100vh;
-            width: 100%;
-            position: relative;
-            z-index: 2;
+        .sidebar-footer {
+            padding: 1rem 1.15rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            background: rgba(5, 2, 14, 0.75);
         }
 
-        .visual-photo-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            filter: saturate(1.22) contrast(1.06) brightness(0.92);
-            animation: kenBurns2D 11s ease-in-out infinite alternate;
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 2, 14, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 95;
         }
+        .sidebar-backdrop.open { display: block; }
 
         .thunder-logo-svg {
             display: block;
@@ -360,6 +389,7 @@
             height: auto;
             filter: drop-shadow(0 0 12px rgba(160, 32, 240, 0.55)) drop-shadow(0 0 6px rgba(57, 255, 20, 0.35));
         }
+
         .login-form-area .thunder-logo-svg {
             max-width: 220px;
             margin: 0 auto 0.65rem;
@@ -381,6 +411,7 @@
             min-width: 0;
             display: flex;
             flex-direction: column;
+            min-height: 100vh;
         }
 
         .topbar {
@@ -390,8 +421,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 0.75rem;
             padding: 0.95rem 1.5rem;
-            background: rgba(12, 6, 29, 0.86);
+            background: rgba(12, 6, 29, 0.88);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
         }
@@ -400,13 +432,15 @@
             display: none;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 10px;
             border: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.08);
             color: var(--text-primary);
+            font-size: 1.25rem;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .view-container {
@@ -419,6 +453,9 @@
         .view-section { display: none; }
         .view-section.active { display: block; animation: fadeIn 0.25s ease; }
 
+        /* =========================================
+           7. HERO, GRIDS & CARDS
+           ========================================= */
         .hero-banner {
             display: flex;
             align-items: center;
@@ -432,66 +469,10 @@
             box-shadow: 0 0 32px rgba(255, 53, 184, 0.24), var(--shadow-lg);
         }
 
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.25rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.15rem;
-        }
-
-        .sidebar-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(5, 2, 14, 0.65);
-            backdrop-filter: blur(4px);
-            z-index: 95;
-        }
-        .sidebar-backdrop.open { display: block; }
-        @media (max-width: 1180px) {
-            .view-container { padding: 1.15rem; }
-            .hero-art { width: 210px; }
-            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-
-        @media (max-width: 900px) {
-            .mobile-toggle { display: inline-flex; position: relative; z-index: 120; }
-            .sidebar { transform: translateX(-100%); z-index: 115; }
-            .sidebar.open { transform: translateX(0); }
-            .sidebar-backdrop { z-index: 110; }
-            .main-content { margin-left: 0; }
-            .grid-2 { grid-template-columns: 1fr; }
-            .hero-banner { flex-direction: column; align-items: flex-start; }
-            .hero-art { width: 100%; max-width: 280px; }
-            #login-screen { justify-content: center; padding: 1.25rem; }
-            .login-form-area { width: 100%; max-width: 380px; }
-        }
-
-        @media (max-width: 640px) {
-            .topbar { padding: 0.75rem 0.9rem; gap: 0.5rem; }
-            #page-title { font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44vw; }
-            #live-clock { display: none; }
-            .view-container { padding: 0.85rem; }
-            .hero-banner { padding: 1.1rem; }
-            .hero-banner h1 { font-size: 1.2rem; }
-            .kpi-grid { grid-template-columns: 1fr; }
-            .grid-3 { grid-template-columns: 1fr; }
-            .zone-showcase-grid { grid-template-columns: 1fr; }
-            .domain-banner { height: auto; min-height: 120px; }
-            .domain-banner-overlay { flex-direction: column; align-items: flex-start; justify-content: center; padding: 1rem; }
-            .card { padding: 1rem; }
-            th, td { padding: 0.65rem 0.7rem; font-size: 0.8rem; }
-            .modal-box { padding: 1.1rem; }
-            #toast-container { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; max-width: none; }
-            #login-screen { justify-content: center; align-items: center; padding: 1.25rem; background: radial-gradient(circle at 50% 18%, rgba(160, 32, 240, 0.34), rgba(6, 3, 18, 0.98) 72%); }
-            .login-race-canvas { display: none !important; }
-            .login-form-area { width: 100%; max-width: 390px; padding: 1.5rem 1.25rem; }
-        }
+        .hero-banner h1 { font-size: clamp(1.2rem, 2.4vw, 1.75rem); margin-bottom: 0.4rem; }
+        .hero-banner p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.5; max-width: 650px; }
+        .hero-art { width: 250px; max-width: 100%; flex-shrink: 0; }
+        .hero-art svg { width: 100%; height: auto; display: block; }
 
         .zone-showcase-grid {
             display: grid;
@@ -508,12 +489,33 @@
             cursor: pointer;
             transition: var(--transition);
         }
+        .zone-card:hover { transform: translateY(-3px); border-color: var(--neon-cyan); box-shadow: 0 0 22px rgba(0, 229, 255, 0.22); }
+        .zone-art { height: 118px; overflow: hidden; background: #12072b; }
+        .zone-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.85rem; }
+        .zone-title { font-size: 0.88rem; }
+        .zone-subtitle { font-size: 0.74rem; color: var(--text-secondary); margin-top: 0.15rem; }
+
+        .visual-photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: saturate(1.22) contrast(1.06) brightness(0.92);
+            animation: kenBurns2D 11s ease-in-out infinite alternate;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
 
         .kpi-card {
             background: linear-gradient(180deg, rgba(24, 13, 43, 0.92), rgba(9, 8, 18, 0.96));
             border: 1.5px solid rgba(255, 53, 184, 0.45);
             border-radius: var(--radius-md);
-            padding: 1.2rem;
+            padding: 1.15rem;
             box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.08);
             transition: var(--transition);
         }
@@ -522,8 +524,20 @@
             box-shadow: 0 0 24px rgba(0, 229, 255, 0.28);
             transform: translateY(-2px);
         }
-        .kpi-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.45rem; }
-        .kpi-value { font-family: 'Orbitron', 'Inter', sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.03em; }
+        .kpi-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.45rem; }
+        .kpi-value { font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 800; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.15rem;
+        }
 
         .card {
             background: var(--bg-card);
@@ -531,32 +545,21 @@
             border-radius: var(--radius-md);
             padding: 1.25rem;
             margin-bottom: 1.25rem;
+            min-width: 0;
         }
         .card-header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
-        .card-title { font-size: 1.05rem; font-weight: 700; }
-
-        .form-group { margin-bottom: 0.85rem; }
-        .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.38rem; }
-        input, select {
-            width: 100%;
-            padding: 0.65rem 0.85rem;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-color);
-            background: var(--bg-input);
-            color: var(--text-primary);
-            font-size: 0.9rem;
-        }
+        .card-title { font-size: 1rem; font-weight: 700; }
 
         .domain-banner {
             position: relative;
-            height: 150px;
+            min-height: 145px;
             border-radius: var(--radius-lg);
             overflow: hidden;
             border: 1px solid var(--border-color);
             margin-bottom: 1.5rem;
             background: #12072b;
         }
-        .domain-banner img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.65) saturate(1.2); }
+        .domain-banner img, .domain-banner svg { width: 100%; height: 145px; object-fit: cover; display: block; filter: brightness(0.65) saturate(1.2); }
         .domain-banner-overlay {
             position: absolute;
             inset: 0;
@@ -567,37 +570,39 @@
             gap: 1rem;
             background: linear-gradient(90deg, rgba(8, 4, 22, 0.88) 0%, rgba(59, 7, 100, 0.48) 65%, rgba(8, 4, 22, 0.72) 100%);
         }
+        .domain-banner-overlay p { color: var(--text-secondary); font-size: 0.86rem; margin-top: 0.25rem; }
 
-        .nav-thumb {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 1px solid rgba(244, 114, 182, 0.55);
+        /* =========================================
+           8. FORMS, BUTTONS, TABLES & BADGES
+           ========================================= */
+        .form-group { margin-bottom: 0.85rem; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.38rem; }
+        input, select {
+            width: 100%;
+            padding: 0.68rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            min-height: 42px;
         }
-
-        .sidebar-footer {
-            padding: 1rem 1.15rem;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(5, 2, 14, 0.75);
-        }
+        input:focus, select:focus { outline: none; border-color: var(--accent-cyan); box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.2); }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.45rem;
-            padding: 0.62rem 1.05rem;
+            padding: 0.65rem 1.05rem;
             border-radius: var(--radius-sm);
             border: 1px solid transparent;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.82rem;
             cursor: pointer;
             transition: var(--transition);
+            min-height: 40px;
+            white-space: nowrap;
         }
         .btn-primary {
             background: linear-gradient(90deg, #ec4899, #8b5cf6, #2563eb);
@@ -611,69 +616,33 @@
         .btn-warning { background: var(--warning); color: #000; }
         .btn-danger { background: var(--danger); color: #fff; }
         .btn-outline { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-color); color: var(--text-primary); }
-        .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+        .btn-outline:hover { border-color: var(--accent-cyan); }
+        .btn-sm { padding: 0.42rem 0.78rem; font-size: 0.75rem; min-height: 34px; }
 
-        .preset-row { display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .preset-row { display: flex; gap: 0.65rem; margin-bottom: 1rem; flex-wrap: wrap; }
 
-        .machine-select-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-        .machine-select-wrap select {
-            padding-right: 2.2rem;
-            appearance: none;
-            -webkit-appearance: none;
-        }
-        .machine-select-arrow {
-            position: absolute;
-            right: 0.8rem;
-            pointer-events: none;
-            color: var(--accent-cyan);
-            font-size: 0.95rem;
-            text-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
-        }
+        .machine-select-wrap { position: relative; display: flex; align-items: center; }
+        .machine-select-wrap select { padding-right: 2.2rem; appearance: none; -webkit-appearance: none; }
+        .machine-select-arrow { position: absolute; right: 0.8rem; pointer-events: none; color: var(--accent-cyan); font-size: 0.95rem; }
 
-        .category-none-row {
-            margin-top: 0.4rem;
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-        .category-none-btn {
-            background: none;
-            border: none;
-            color: var(--accent-cyan);
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-decoration: underline;
-            padding: 0;
-        }
+        .category-none-row { margin-top: 0.4rem; display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--text-secondary); }
+        .category-none-btn { background: none; border: none; color: var(--accent-cyan); cursor: pointer; font-size: 0.8rem; font-weight: 600; text-decoration: underline; padding: 0; }
 
-        .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+        .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
         .badge-success { background: var(--success-bg); color: var(--success); }
         .badge-warning { background: var(--warning-bg); color: var(--warning); }
         .badge-danger { background: var(--danger-bg); color: var(--danger); }
         .badge-info { background: rgba(168, 85, 247, 0.22); color: var(--accent-cyan); }
 
-        .table-wrap { width: 100%; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
-        th, td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); }
-        th { color: var(--text-secondary); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; background: rgba(36, 14, 77, 0.75); }
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.86rem; min-width: 560px; }
+        th, td { padding: 0.82rem 0.9rem; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+        th { color: var(--text-secondary); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; background: rgba(36, 14, 77, 0.75); }
 
         .bar-row { margin-bottom: 0.9rem; }
-        .bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--text-secondary); }
+        .bar-label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 0.35rem; color: var(--text-secondary); gap: 0.5rem; }
         .bar-track { height: 10px; border-radius: 999px; background: rgba(15, 8, 34, 0.9); border: 1px solid rgba(139, 92, 246, 0.35); overflow: hidden; }
         .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ec4899, #a855f7, #38bdf8); transition: width 0.65s ease; }
-
-        .machine-full-art { position: relative; height: 148px; overflow: hidden; background: #100624; }
-        .machine-photo-2d { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.25) contrast(1.06); }
-        .machine-badge-float { position: absolute; top: 10px; right: 10px; z-index: 2; backdrop-filter: blur(8px); }
-        .machine-card-body { padding: 0.95rem 1rem; background: rgba(16, 7, 36, 0.94); }
-        .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; background: currentColor; }
 
         .machine-floor-card {
             background: var(--bg-input);
@@ -684,6 +653,7 @@
             transition: var(--transition);
             position: relative;
         }
+        .machine-floor-card:hover { transform: translateY(-3px); }
         .machine-floor-card.status-Available { border-color: rgba(34, 211, 238, 0.65); }
         .machine-floor-card.status-Playing {
             border-color: #38bdf8;
@@ -693,10 +663,29 @@
         .machine-floor-card.status-Offline { border-color: rgba(244, 63, 94, 0.65); }
         .machine-floor-card.status-Maintenance { border-color: rgba(251, 191, 36, 0.65); }
 
+        .machine-full-art { position: relative; height: 140px; overflow: hidden; background: #100624; }
+        .machine-photo-2d { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.25) contrast(1.06); }
+        .machine-badge-float { position: absolute; top: 10px; right: 10px; z-index: 2; backdrop-filter: blur(8px); }
+        .machine-card-body { padding: 0.95rem 1rem; background: rgba(16, 7, 36, 0.94); }
+        .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; background: currentColor; }
+
+        .receipt-box {
+            background: rgba(9, 8, 18, 0.92);
+            border: 1.5px dashed rgba(0, 229, 255, 0.6);
+            border-radius: var(--radius-sm);
+            padding: 1.15rem;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           9. MODAL & TOASTS
+           ========================================= */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(5, 2, 14, 0.78);
+            background: rgba(5, 2, 14, 0.8);
             backdrop-filter: blur(8px);
             display: none;
             align-items: center;
@@ -708,10 +697,12 @@
         .modal-box {
             width: 100%;
             max-width: 520px;
-            background: rgba(18, 9, 40, 0.96);
+            background: rgba(18, 9, 40, 0.98);
             border: 1.5px solid rgba(168, 85, 247, 0.6);
             border-radius: var(--radius-md);
             padding: 1.5rem;
+            max-height: 92vh;
+            overflow-y: auto;
         }
 
         #toast-container {
@@ -723,41 +714,84 @@
             flex-direction: column;
             gap: 0.6rem;
             max-width: 380px;
+            pointer-events: none;
         }
         .toast {
             padding: 0.85rem 1.1rem;
             border-radius: var(--radius-sm);
-            background: rgba(18, 9, 40, 0.95);
+            background: rgba(18, 9, 40, 0.96);
             border: 1px solid rgba(168, 85, 247, 0.6);
             color: var(--text-primary);
-            font-size: 0.88rem;
+            font-size: 0.86rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.45);
             animation: fadeIn 0.22s ease;
         }
         .toast.success { border-color: #22d3ee; }
         .toast.warning { border-color: #fbbf24; }
         .toast.error { border-color: #f43f5e; }
 
-        @media (max-width: 900px) {
-            .mobile-toggle { display: inline-flex; position: relative; z-index: 120; }
-            .sidebar { transform: translateX(-100%); z-index: 115; }
-            .sidebar.open { transform: translateX(0); }
-            .main-content { margin-left: 0; }
-            .grid-2 { grid-template-columns: 1fr; }
-            .hero-banner { flex-direction: column; align-items: flex-start; }
-            .hero-art { width: 100%; max-width: 280px; }
-            #login-screen { justify-content: center; padding: 1.25rem; }
-            .login-form-area { width: 100%; max-width: 380px; }
+        /* =========================================
+           10. RESPONSIVE BREAKPOINTS (ALL DEVICES)
+           ========================================= */
+        /* Large Tablets & Small Laptops */
+        @media (max-width: 1200px) {
+            .view-container { padding: 1.2rem; }
+            .hero-art { width: 210px; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .zone-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
-        @keyframes playingPulse {
-            0% { transform: translateY(-2px); box-shadow: 0 0 18px rgba(56, 189, 248, 0.45); }
-            100% { transform: translateY(-6px); box-shadow: 0 0 36px rgba(236, 72, 153, 0.65); }
+        /* Tablets Portrait */
+        @media (max-width: 900px) {
+            .mobile-toggle { display: inline-flex; position: relative; z-index: 120; }
+            .sidebar { transform: translateX(-100%); z-index: 115; width: 265px; }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-backdrop { z-index: 110; }
+            .main-content { margin-left: 0; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .hero-banner { flex-direction: column; align-items: flex-start; padding: 1.35rem; }
+            .hero-art { width: 100%; max-width: 260px; align-self: center; }
+            #login-screen { justify-content: center; padding: 1.25rem; }
+            .login-race-canvas, .fruit-game-hud { display: none !important; }
+            .login-form-area { width: 100%; max-width: 400px; }
+        }
+
+        /* Phones */
+        @media (max-width: 640px) {
+            .topbar { padding: 0.65rem 0.75rem; gap: 0.45rem; }
+            .topbar .btn-sm { padding: 0.36rem 0.6rem; font-size: 0.68rem; min-height: 32px; }
+            #page-title { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 48vw; }
+            #live-clock { display: none; }
+            .view-container { padding: 0.8rem; }
+            .hero-banner { padding: 1.1rem; gap: 1rem; }
+            .hero-banner p { font-size: 0.84rem; }
+            .kpi-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .zone-showcase-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+            .domain-banner { min-height: 132px; height: auto; }
+            .domain-banner img, .domain-banner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+            .domain-banner-overlay { position: relative; flex-direction: column; align-items: flex-start; justify-content: center; padding: 1rem 1.05rem; gap: 0.5rem; }
+            .domain-banner-overlay h3 { font-size: 0.94rem; line-height: 1.25; }
+            .domain-banner-overlay p { font-size: 0.78rem; line-height: 1.38; }
+            .card { padding: 1rem; margin-bottom: 1rem; }
+            .card-header { flex-direction: column; align-items: flex-start; }
+            th, td { padding: 0.65rem 0.7rem; font-size: 0.8rem; }
+            .modal-box { padding: 1.15rem; }
+            #toast-container { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; max-width: none; }
+            #login-screen { padding: 1rem; }
+            .login-form-area { width: 100%; max-width: 390px; padding: 1.45rem 1.2rem; }
+            #swipe-terminal-preview { grid-template-columns: 1fr !important; }
         }
     </style>
 </head>
 <body>
+    <!-- LOGIN SCREEN -->
     <div id="login-screen">
         <canvas id="login-race-canvas" class="login-race-canvas" aria-label="Interactive Neon Fruit Cutting Game"></canvas>
+        <div class="fruit-game-hud" style="position:fixed; top:16px; left:18px; z-index:3; pointer-events:none; display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+            <span class="badge badge-info" style="font-size:0.78rem; padding:0.4rem 0.85rem; backdrop-filter:blur(8px);">⚔️ SWIPE TO SLICE FRUITS</span>
+            <span class="badge badge-success" id="fruit-score-badge" style="font-size:0.78rem; padding:0.4rem 0.85rem; backdrop-filter:blur(8px);">SCORE: 0</span>
+        </div>
 
         <div class="login-form-area">
             <svg class="thunder-logo-svg" viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thunder Game Zone Logo">
@@ -783,8 +817,8 @@
                 <text x="180" y="92" text-anchor="middle" font-family="Orbitron, Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="5" fill="url(#zoneCyanPinkL)">GAME ZONE</text>
             </svg>
 
-            <h1 style="font-size: 1.45rem; font-weight: 800; margin-bottom: 0.25rem; color: #fdf4ff;">Admin Login</h1>
-            <p style="color: #d8b4fe; font-size: 0.84rem; margin-bottom: 1.1rem;">Sign in to continue.</p>
+            <h1 style="font-size: 1.4rem; margin-bottom: 0.25rem;">Admin Login</h1>
+            <p style="color: #d8b4fe; font-size: 0.84rem; margin-bottom: 1.1rem;">Sign in to continue to the monitoring console.</p>
 
             <form id="login-form">
                 <div class="form-group">
@@ -795,8 +829,8 @@
                     <label for="login-pass">Password</label>
                     <input type="password" id="login-pass" value="admin123" required placeholder="Enter password">
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.35rem; padding: 0.78rem;">
-                    ⚡ Enter
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.35rem; padding: 0.82rem;">
+                    ⚡ Enter Console
                 </button>
             </form>
 
@@ -806,8 +840,10 @@
         </div>
     </div>
 
+    <!-- MAIN APP WRAPPER -->
     <div id="app-wrapper">
         <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <svg class="thunder-logo-svg" viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thunder Game Zone Logo">
@@ -853,7 +889,7 @@
                         <circle class="anim-pulse" cx="20" cy="17" r="4" fill="#ff35b8"/>
                         <path class="anim-neon-line" d="M13 32H27" stroke="#39ff14" stroke-width="2.5" stroke-linecap="round"/>
                     </svg>
-                    <span>Virtual Arcade Monitoring</span>
+                    <span>Arcade Floor</span>
                 </button>
 
                 <div class="nav-label">Operations</div>
@@ -923,7 +959,7 @@
             <div class="sidebar-footer">
                 <div>
                     <div style="font-size: 0.85rem; font-weight: 700;">Admin</div>
-                    <div style="font-size: 0.72rem; color: #38bdf8;">IndexedDB Ready</div>
+                    <div style="font-size: 0.72rem; color: #38bdf8;">Local Storage Ready</div>
                 </div>
                 <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
             </div>
@@ -931,22 +967,23 @@
 
         <div class="main-content">
             <header class="topbar">
-                <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <button class="mobile-toggle" id="mobile-toggle">☰</button>
+                <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+                    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">☰</button>
                     <h2 id="page-title">Owner Dashboard</h2>
                 </div>
-                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div style="display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0;">
                     <span class="badge badge-info" id="live-clock">--:--:--</span>
                     <button class="btn btn-primary btn-sm" onclick="switchView('swipe')">+ Quick Swipe</button>
                 </div>
             </header>
 
             <main class="view-container">
+                <!-- DASHBOARD -->
                 <section id="view-dashboard" class="view-section active">
                     <div class="hero-banner">
                         <div>
                             <h1>80'S ARCADE GAME HALL</h1>
-                            <p>Arcade Management &amp; Virtual Gaming Monitoring System — Live cabinets, wallet recharges, and telemetry persisted in IndexedDB.</p>
+                            <p>Arcade Management &amp; Virtual Gaming Monitoring System — Live cabinets, wallet recharges, and real-time telemetry.</p>
                             <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem;">
                                 <button class="btn btn-success btn-sm" onclick="switchView('recharge')">+ Recharge Card</button>
                                 <button class="btn btn-outline btn-sm" onclick="switchView('monitoring')">Open Floor Map</button>
@@ -967,22 +1004,21 @@
                             </svg>
                         </div>
                     </div>
-
                     <div class="zone-showcase-grid">
                         <div class="zone-card" onclick="switchView('monitoring')">
-                            <div class="zone-art"><img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=900&q=80" alt="VR Arena" class="visual-photo-img"></div>
+                            <div class="zone-art"><img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/600x360/1e0b36/00e5ff?text=VR+Arena'" alt="VR Arena" class="visual-photo-img"></div>
                             <div class="zone-meta"><div><div class="zone-title">VR Arena</div><div class="zone-subtitle">Immersive 360° Pods</div></div><span class="badge badge-info">Live</span></div>
                         </div>
                         <div class="zone-card" onclick="switchView('monitoring')">
-                            <div class="zone-art"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Racing Sim Bay" class="visual-photo-img"></div>
-                            <div class="zone-meta"><div><div class="zone-title">Racing Sim Bay</div><div class="zone-subtitle blue">Motion Cockpits Active</div></div><span class="badge badge-success">Active</span></div>
+                            <div class="zone-art"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x360/1e0b36/ff35b8?text=Racing+Sim'" alt="Racing Sim Bay" class="visual-photo-img"></div>
+                            <div class="zone-meta"><div><div class="zone-title">Racing Sim Bay</div><div class="zone-subtitle">Motion Cockpits Active</div></div><span class="badge badge-success">Active</span></div>
                         </div>
                         <div class="zone-card" onclick="switchView('monitoring')">
-                            <div class="zone-art"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Classic Arcade" class="visual-photo-img"></div>
-                            <div class="zone-meta"><div><div class="zone-title">Classic Arcade</div><div class="zone-subtitle purple">Cabinets & Hockey</div></div><span class="badge badge-success">Active</span></div>
+                            <div class="zone-art"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x360/1e0b36/a020f0?text=Classic+Arcade'" alt="Classic Arcade" class="visual-photo-img"></div>
+                            <div class="zone-meta"><div><div class="zone-title">Classic Arcade</div><div class="zone-subtitle">Cabinets & Hockey</div></div><span class="badge badge-success">Active</span></div>
                         </div>
                         <div class="zone-card" onclick="switchView('monitoring')">
-                            <div class="zone-art"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="Kids Play Area" class="visual-photo-img"></div>
+                            <div class="zone-art"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x360/1e0b36/fbbf24?text=Kids+Zone'" alt="Kids Play Area" class="visual-photo-img"></div>
                             <div class="zone-meta"><div><div class="zone-title">Kids Play Area</div><div class="zone-subtitle">Soft Play Castle</div></div><span class="badge badge-warning">Check</span></div>
                         </div>
                     </div>
@@ -1006,10 +1042,10 @@
                     </div>
                 </section>
 
+                <!-- MONITORING -->
                 <section id="view-monitoring" class="view-section">
                     <div class="domain-banner">
-                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=88" alt="Virtual Floor Stage Monitor" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <svg style="display:none; width:100%; height:100%;" viewBox="0 0 1200 140" fill="none"><rect width="1200" height="140" fill="#1e0b36"/></svg>
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=88" onerror="this.src='https://placehold.co/1200x200/1e0b36/00e5ff?text=Live+Floor'" alt="Virtual Floor Stage Monitor">
                         <div class="domain-banner-overlay">
                             <div><h3>Thunder Game Zone – Live Stage & Floor</h3><p>Real-time status tracking across VR pods, racing rigs, arcade cabinets, and kids zones.</p></div>
                             <span class="badge badge-success">LIVE STAGE</span>
@@ -1017,21 +1053,21 @@
                     </div>
                     <div class="card">
                         <div class="card-header">
-                            <div><div class="card-title">Virtual Arcade Floor Layout</div><p style="font-size: 0.84rem; color: var(--text-secondary);">Click any machine card to inspect live performance or change operational status. Includes retro pool &amp; foosball hall accents.</p></div>
-                            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; align-items:center;">
-                                <span class="badge badge-info">🎱 Pool &amp; Foosball Zone</span>
-                                <span class="badge badge-success"><span class="status-dot Available"></span> Available</span>
-                                <span class="badge badge-warning"><span class="status-dot Maintenance"></span> Maintenance</span>
-                                <span class="badge badge-danger"><span class="status-dot Offline"></span> Offline</span>
+                            <div><div class="card-title">Virtual Arcade Floor Layout</div><p style="font-size: 0.84rem; color: var(--text-secondary);">Tap any machine card to inspect live stats or change operational status.</p></div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <span class="badge badge-success"><span class="status-dot"></span> Available</span>
+                                <span class="badge badge-warning"><span class="status-dot"></span> Maintenance</span>
+                                <span class="badge badge-danger"><span class="status-dot"></span> Offline</span>
                             </div>
                         </div>
                         <div class="grid-3" id="floor-grid"></div>
                     </div>
                 </section>
 
+                <!-- CARD SWIPE -->
                 <section id="view-swipe" class="view-section">
                     <div class="domain-banner">
-                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85" alt="Card Swipe Simulator">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://placehold.co/1200x200/1e0b36/ff35b8?text=RFID+Swipe'" alt="Card Swipe Simulator">
                         <div class="domain-banner-overlay">
                             <div><h3>Card Swipe & Game Authorization</h3><p>Instant wallet verification, balance deduction, and machine play counter sync.</p></div>
                             <span class="badge badge-info">RFID READY</span>
@@ -1039,7 +1075,7 @@
                     </div>
                     <div class="grid-2">
                         <div class="card">
-                            <div class="card-header"><div class="card-title">Simulate Card Swipe & Game Authorization</div></div>
+                            <div class="card-header"><div class="card-title">Simulate Card Swipe</div></div>
                             <form id="swipe-form">
                                 <div class="form-group"><label for="swipe-machine">1. Select Game Machine</label><select id="swipe-machine" required onchange="updateSwipePreview()"></select></div>
                                 <div class="form-group"><label for="swipe-card-id">2. Enter / Scan Customer Card ID</label><input type="text" id="swipe-card-id" placeholder="e.g., ARC-1001" required oninput="updateSwipePreview()"></div>
@@ -1054,20 +1090,20 @@
                         <div class="card">
                             <div class="card-header"><div class="card-title">Authorization Rules Enforced</div></div>
                             <ul style="padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.65rem;">
-                                <li>Validates whether the Card ID exists in IndexedDB.</li>
+                                <li>Validates whether the Card ID exists.</li>
                                 <li>Blocks transactions from <strong>Blocked</strong> cards.</li>
                                 <li>Rejects swipes on <strong>Offline</strong> or <strong>Maintenance</strong> machines.</li>
                                 <li>Prevents negative balances by verifying sufficient funds.</li>
-                                <li>Includes double-swipe debouncing to prevent duplicate charges.</li>
                                 <li>Updates card wallet, machine play count, revenue & ledger atomically.</li>
                             </ul>
                         </div>
                     </div>
                 </section>
 
+                <!-- CUSTOMERS -->
                 <section id="view-customers" class="view-section">
                     <div class="domain-banner">
-                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85" alt="Customers and Cards">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://placehold.co/1200x200/1e0b36/a020f0?text=Customers'" alt="Customers and Cards">
                         <div class="domain-banner-overlay">
                             <div><h3>Customer Cards & Wallet Registry</h3><p>Issue unique ARC cards, manage active/blocked status, and inspect customer balances.</p></div>
                             <span class="badge badge-success">WALLET DB</span>
@@ -1086,7 +1122,7 @@
                         <div class="card">
                             <div class="card-header"><div class="card-title">Search Customers / Cards</div></div>
                             <input type="text" id="customer-search" placeholder="Search by Name, Card ID, or Mobile..." style="margin-bottom: 1rem;">
-                            <div style="font-size: 0.85rem; color: var(--text-secondary);">Each issued card receives a unique <strong>ARC-XXXX</strong> identifier ready for future QR / RFID / NFC hardware integration.</div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">Each issued card receives a unique <strong>ARC-XXXX</strong> identifier ready for QR / RFID / NFC hardware integration.</div>
                         </div>
                     </div>
                     <div class="card">
@@ -1097,9 +1133,10 @@
                     </div>
                 </section>
 
+                <!-- RECHARGE -->
                 <section id="view-recharge" class="view-section">
                     <div class="domain-banner">
-                        <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1200&q=85" alt="Recharge Desk">
+                        <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://placehold.co/1200x200/1e0b36/00e5ff?text=Recharge+Desk'" alt="Recharge Desk">
                         <div class="domain-banner-overlay">
                             <div><h3>Recharge Desk & Instant Receipts</h3><p>Top up cards with ₹300, ₹600, ₹1,000 presets or custom amounts and log receipts.</p></div>
                             <span class="badge badge-info">INSTANT TOP-UP</span>
@@ -1117,19 +1154,20 @@
                                     <button type="button" class="btn btn-outline" onclick="setRechargeAmount(1000)">₹1,000</button>
                                 </div>
                                 <div class="form-group"><label for="recharge-amount">Custom Recharge Amount (₹)</label><input type="number" id="recharge-amount" min="1" value="600" required></div>
-                                <button type="submit" class="btn btn-success" style="width: 100%; padding: 0.85rem;">Complete Recharge & Generate Receipt</button>
+                                <button type="submit" class="btn btn-success" style="width: 100%; padding: 0.85rem;">Complete Recharge & Receipt</button>
                             </form>
                         </div>
                         <div class="card">
                             <div class="card-header"><div class="card-title">Latest Recharge Receipt</div></div>
-                            <div id="recharge-receipt-content" style="color: var(--text-secondary); font-size: 0.9rem;">Complete a recharge to view and print the transaction receipt here.</div>
+                            <div id="recharge-receipt-content" style="color: var(--text-secondary); font-size: 0.9rem;">Complete a recharge to view the transaction receipt here.</div>
                         </div>
                     </div>
                 </section>
 
+                <!-- MACHINES -->
                 <section id="view-machines" class="view-section">
                     <div class="domain-banner">
-                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85" alt="Game Machines">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://placehold.co/1200x200/1e0b36/fbbf24?text=Game+Machines'" alt="Game Machines">
                         <div class="domain-banner-overlay">
                             <div><h3>Game Machine Fleet Management</h3><p>Configure pricing, categories, maintenance states, and track per-machine revenue.</p></div>
                             <span class="badge badge-warning">FLEET ERP</span>
@@ -1142,7 +1180,7 @@
                             <div class="form-group" style="margin:0;">
                                 <label for="mach-name">Machine Name</label>
                                 <div class="machine-select-wrap">
-                                    <select id="mach-name" required onchange="onMachineNameChange()">
+                                    <select id="mach-name" required>
                                         <option value="VR Beat Saber Arena">VR Beat Saber Arena</option>
                                         <option value="Cyber Drift Racing">Cyber Drift Racing</option>
                                         <option value="Air Hockey Pro">Air Hockey Pro</option>
@@ -1179,7 +1217,7 @@
                                     <span class="machine-select-arrow">⌄</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1.45rem;">
+                            <div style="margin-top: 1.4rem;">
                                 <button type="submit" class="btn btn-primary" style="width:100%;">Save Machine</button>
                             </div>
                         </form>
@@ -1192,18 +1230,23 @@
                     </div>
                 </section>
 
+                <!-- TRANSACTIONS -->
                 <section id="view-transactions" class="view-section">
                     <div class="domain-banner">
-                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85" alt="Transactions Ledger">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://placehold.co/1200x200/1e0b36/00e5ff?text=Transactions'" alt="Transactions Ledger">
                         <div class="domain-banner-overlay">
                             <div><h3>Transactions & Audit Ledger</h3><p>Filter recharge collections and game-play deductions with unique reference IDs.</p></div>
-                            <span class="badge badge-info">INDEXEDDB</span>
+                            <span class="badge badge-info">AUDIT LOG</span>
                         </div>
                     </div>
                     <div class="card">
                         <div class="card-header">
                             <div class="card-title">All Transactions Ledger</div>
-                            <select id="tx-filter" style="width: auto;"><option value="ALL">All Types</option><option value="GAME_PLAY">Game Plays Only</option><option value="RECHARGE">Recharges Only</option></select>
+                            <select id="tx-filter" style="width: auto; min-width: 170px;" onchange="renderTransactions()">
+                                <option value="ALL">All Types</option>
+                                <option value="GAME_PLAY">Game Plays Only</option>
+                                <option value="RECHARGE">Recharges Only</option>
+                            </select>
                         </div>
                         <div class="table-wrap">
                             <table><thead><tr><th>Ref ID</th><th>Date & Time</th><th>Type</th><th>Card ID</th><th>Machine</th><th>Amount</th><th>Status</th></tr></thead><tbody id="transactions-table-body"></tbody></table>
@@ -1211,12 +1254,13 @@
                     </div>
                 </section>
 
+                <!-- REPORTS -->
                 <section id="view-reports" class="view-section">
                     <div class="domain-banner">
-                        <svg style="width:100%; height:100%; display:block;" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg style="width:100%; height:145px; display:block;" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <defs><linearGradient id="repBg" x1="0" y1="0" x2="1200" y2="160" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#14072d"/><stop offset="50%" stop-color="#3b0764"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
                             <rect width="1200" height="160" fill="url(#repBg)"/>
-                            <g transform="translate(650, 18)">
+                            <g transform="translate(760, 18)">
                                 <rect x="0" y="10" width="290" height="106" rx="16" fill="rgba(15, 23, 42, 0.72)" stroke="#a855f7" stroke-width="2.5"/>
                                 <rect x="28" y="76" width="24" height="26" rx="5" fill="#ec4899"/>
                                 <rect x="66" y="56" width="24" height="46" rx="5" fill="#f472b6"/>
@@ -1225,46 +1269,35 @@
                             </g>
                         </svg>
                         <div class="domain-banner-overlay">
-                            <div><h3>Revenue Analytics & CSV Export</h3><p>Separate recharge collections from earned game revenue and download CSV reports.</p></div>
-                            <span class="badge badge-success">⚡ 2D ANALYTICS</span>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <div><div class="card-title">Analytics & CSV Data Export</div><p style="font-size: 0.84rem; color: var(--text-secondary);">Recharge collections and earned game revenue are strictly separated for accurate accounting.</p></div>
-                            <button class="btn btn-success" onclick="exportTransactionsCSV()">⬇ Export Transactions CSV</button>
-                        </div>
-                        <div class="kpi-grid" id="reports-summary-kpis"></div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header"><div class="card-title">Most-Used Games & Machine Performance</div></div>
-                        <div class="table-wrap">
-                            <table><thead><tr><th>Rank</th><th>Machine</th><th>Category</th><th>Successful Plays</th><th>Total Revenue (₹)</th></tr></thead><tbody id="reports-games-body"></tbody></table>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="view-settings" class="view-section">
-                    <div class="domain-banner">
-                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85" alt="System Settings">
-                        <div class="domain-banner-overlay">
-                            <div><h3>Club Terminal & IndexedDB Settings</h3><p>Verify local storage persistence, demo session controls, and club display preferences.</p></div>
-                            <span class="badge badge-info">SYSTEM READY</span>
+                            <div><h3>Revenue Analytics & Reports</h3><p>Category breakdown, recharge vs. play ratio, and exportable summary metrics.</p></div>
+                            <button class="btn btn-outline btn-sm" onclick="exportCSV()">Export CSV</button>
                         </div>
                     </div>
                     <div class="grid-2">
                         <div class="card">
-                            <div class="card-header"><div class="card-title">Database & Storage Status</div></div>
-                            <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">Database Name: <code>ArcadeFlowERP_DB</code> (v1)<br>Stores: <code>customers</code>, <code>machines</code>, <code>transactions</code></p>
-                            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-                                <button class="btn btn-success btn-sm" onclick="exportTransactionsCSV()">⬇ Export CSV Backup</button>
-                                <button class="btn btn-outline btn-sm" onclick="refreshAll()">↻ Sync Floor State</button>
-                            </div>
+                            <div class="card-header"><div class="card-title">Revenue by Category</div></div>
+                            <div id="report-category-bars"></div>
                         </div>
                         <div class="card">
-                            <div class="card-header"><div class="card-title">VR Club Visual Preferences</div></div>
-                            <div class="form-group"><label for="settings-club-title">Display Header Label</label><input type="text" id="settings-club-title" value="Thunder Game Zone"></div>
-                            <button class="btn btn-primary btn-sm" onclick="applyClubTitle()">Apply Header Label</button>
+                            <div class="card-header"><div class="card-title">System Totals Summary</div></div>
+                            <div id="report-summary-box" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SETTINGS -->
+                <section id="view-settings" class="view-section">
+                    <div class="card">
+                        <div class="card-header"><div class="card-title">System Settings & Data Controls</div></div>
+                        <div style="display:flex; flex-direction:column; gap:1rem; max-width:520px;">
+                            <div class="form-group">
+                                <label>Venue Name</label>
+                                <input type="text" value="Thunder Game Zone" readonly>
+                            </div>
+                            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                                <button class="btn btn-outline" onclick="exportCSV()">Download Transactions CSV</button>
+                                <button class="btn btn-danger" onclick="resetDemoData()">Reset Demo Data</button>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -1272,931 +1305,674 @@
         </div>
     </div>
 
-    <div class="modal-backdrop" id="detail-modal">
+    <!-- MACHINE STATUS MODAL -->
+    <div class="modal-backdrop" id="machine-modal">
         <div class="modal-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h3 id="modal-title" style="font-size: 1.15rem;">Details</h3>
-                <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3 id="modal-machine-name" style="font-size:1.1rem;">Machine</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeMachineModal()">✕</button>
             </div>
-            <div id="modal-body"></div>
+            <div id="modal-machine-details" style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.15rem; line-height:1.7;"></div>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <button class="btn btn-success btn-sm" onclick="updateModalMachineStatus('Available')">Set Available</button>
+                <button class="btn btn-warning btn-sm" onclick="updateModalMachineStatus('Maintenance')">Maintenance</button>
+                <button class="btn btn-danger btn-sm" onclick="updateModalMachineStatus('Offline')">Offline</button>
+            </div>
         </div>
     </div>
 
+    <!-- TOAST CONTAINER -->
     <div id="toast-container"></div>
 
     <script>
-        const DB_NAME = 'ArcadeFlowERP_DB';
-        const DB_VERSION = 1;
-        let db = null;
-        let swipeInProgress = false;
-        const activePlayingMachines = {};
-        let cachedCustomers = [];
-        let cachedMachines = [];
+        /* =========================================
+           1. STATE & SEED DATA
+           ========================================= */
+        const STORAGE_KEY = 'thunder_game_zone_v1';
+        let selectedModalMachineId = null;
 
-        function formatINR(amount) { return '₹' + Number(amount || 0).toLocaleString('en-IN'); }
+        const defaultState = {
+            customers: [
+                { cardId: 'ARC-1001', name: 'Aarav Sharma', mobile: '9876543210', balance: 850, status: 'Active' },
+                { cardId: 'ARC-1002', name: 'Priya Nair', mobile: '9840123456', balance: 420, status: 'Active' },
+                { cardId: 'ARC-1003', name: 'Vikram Menon', mobile: '9444112233', balance: 150, status: 'Active' },
+                { cardId: 'ARC-1004', name: 'Diya Kapoor', mobile: '9988776655', balance: 0, status: 'Blocked' }
+            ],
+            machines: [
+                { id: 'M-101', name: 'VR Beat Saber Arena', category: 'VR Arena', price: 150, plays: 42, revenue: 6300, status: 'Available', img: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=700&q=80' },
+                { id: 'M-102', name: 'Cyber Drift Racing', category: 'Racing Sim', price: 100, plays: 58, revenue: 5800, status: 'Playing', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80' },
+                { id: 'M-103', name: 'Air Hockey Pro', category: 'Arcade', price: 60, plays: 74, revenue: 4440, status: 'Available', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80' },
+                { id: 'M-104', name: 'Soft Play Castle', category: 'Kids Play', price: 80, plays: 31, revenue: 2480, status: 'Maintenance', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80' },
+                { id: 'M-105', name: '360 Rollercoaster VR', category: 'VR Arena', price: 180, plays: 29, revenue: 5220, status: 'Available', img: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=700&q=80' },
+                { id: 'M-106', name: 'Moto GP Simulator', category: 'Racing Sim', price: 120, plays: 19, revenue: 2280, status: 'Offline', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80' }
+            ],
+            transactions: [
+                { id: 'TX-9001', time: '2026-12-21 19:15', type: 'RECHARGE', cardId: 'ARC-1001', machine: 'Counter Desk', amount: 1000, status: 'SUCCESS' },
+                { id: 'TX-9002', time: '2026-12-21 19:22', type: 'GAME_PLAY', cardId: 'ARC-1001', machine: 'VR Beat Saber Arena', amount: 150, status: 'SUCCESS' },
+                { id: 'TX-9003', time: '2026-12-21 19:40', type: 'RECHARGE', cardId: 'ARC-1002', machine: 'Counter Desk', amount: 600, status: 'SUCCESS' },
+                { id: 'TX-9004', time: '2026-12-21 20:05', type: 'GAME_PLAY', cardId: 'ARC-1002', machine: 'Cyber Drift Racing', amount: 100, status: 'SUCCESS' }
+            ]
+        };
 
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : structuredClone(defaultState);
+            } catch {
+                return structuredClone(defaultState);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Could not save state:', e);
+            }
+        }
+
+        function resetDemoData() {
+            state = structuredClone(defaultState);
+            saveState();
+            renderAll();
+            showToast('Demo data restored to defaults.', 'success');
+        }
+
+        /* =========================================
+           2. UI HELPERS (TOAST, CLOCK, NAV)
+           ========================================= */
         function showToast(msg, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
-            toast.textContent = msg;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 4000);
+            const c = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => el.remove(), 3400);
         }
 
-        setInterval(() => {
-            const clock = document.getElementById('live-clock');
-            if (clock) clock.textContent = new Date().toLocaleTimeString('en-IN');
-        }, 1000);
+        function updateClock() {
+            const el = document.getElementById('live-clock');
+            if (el) el.textContent = new Date().toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
 
-        function initDB() {
-            return new Promise((resolve, reject) => {
-                const req = indexedDB.open(DB_NAME, DB_VERSION);
-                req.onupgradeneeded = (e) => {
-                    const database = e.target.result;
-                    if (!database.objectStoreNames.contains('customers')) database.createObjectStore('customers', { keyPath: 'cardId' });
-                    if (!database.objectStoreNames.contains('machines')) database.createObjectStore('machines', { keyPath: 'machineId' });
-                    if (!database.objectStoreNames.contains('transactions')) database.createObjectStore('transactions', { keyPath: 'txId' });
-                };
-                req.onsuccess = (e) => { db = e.target.result; seedSampleDataIfEmpty().then(resolve); };
-                req.onerror = () => reject(req.error);
-            });
+        const viewTitles = {
+            dashboard: 'Owner Dashboard',
+            monitoring: 'Virtual Arcade Floor',
+            swipe: 'Card Swipe Terminal',
+            customers: 'Customers & Cards',
+            recharge: 'Recharge Desk',
+            machines: 'Game Machines',
+            transactions: 'Transactions Ledger',
+            reports: 'Revenue Reports',
+            settings: 'System Settings'
+        };
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            const section = document.getElementById(`view-${viewId}`);
+            const btn = document.querySelector(`.nav-btn[data-view="${viewId}"]`);
+            if (section) section.classList.add('active');
+            if (btn) btn.classList.add('active');
+            document.getElementById('page-title').textContent = viewTitles[viewId] || 'Thunder Game Zone';
+            closeMobileSidebar();
+            renderAll();
         }
 
-        function dbGetAll(storeName) {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(storeName, 'readonly');
-                const req = tx.objectStore(storeName).getAll();
-                req.onsuccess = () => resolve(req.result || []);
-                req.onerror = () => reject(req.error);
-            });
-        }
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchView(btn.dataset.view));
+        });
 
-        function dbGet(storeName, key) {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(storeName, 'readonly');
-                const req = tx.objectStore(storeName).get(key);
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
-            });
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        function closeMobileSidebar() {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('open');
         }
+        document.getElementById('mobile-toggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            backdrop.classList.toggle('open');
+        });
+        backdrop.addEventListener('click', closeMobileSidebar);
 
-        function dbPut(storeName, item) {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(storeName, 'readwrite');
-                const req = tx.objectStore(storeName).put(item);
-                req.onsuccess = () => resolve(item);
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        async function seedSampleDataIfEmpty() {
-            const customers = await dbGetAll('customers');
-            if (customers.length === 0) {
-                for (const c of [
-                    { cardId: 'ARC-1001', name: 'Aarav Sharma', mobile: '9876543210', balance: 850, status: 'Active', createdAt: new Date().toISOString() },
-                    { cardId: 'ARC-1002', name: 'Priya Menon', mobile: '9840011223', balance: 1200, status: 'Active', createdAt: new Date().toISOString() },
-                    { cardId: 'ARC-1003', name: 'Rohan Karthik', mobile: '9911223344', balance: 150, status: 'Blocked', createdAt: new Date().toISOString() }
-                ]) await dbPut('customers', c);
-            }
-            const machines = await dbGetAll('machines');
-            if (machines.length === 0) {
-                for (const m of [
-                    { machineId: 'MCH-01', name: 'VR Beat Saber Arena', category: 'VR Arena', price: 250, plays: 18, revenue: 4500, status: 'Available' },
-                    { machineId: 'MCH-02', name: 'Cyber Drift Racing', category: 'Racing Sim', price: 150, plays: 24, revenue: 3600, status: 'Available' },
-                    { machineId: 'MCH-03', name: 'Air Hockey Pro', category: 'Arcade', price: 80, plays: 31, revenue: 2480, status: 'Available' },
-                    { machineId: 'MCH-04', name: 'Soft Play Castle', category: 'Kids Play', price: 200, plays: 12, revenue: 2400, status: 'Maintenance' },
-                    { machineId: 'MCH-05', name: 'Zombie Shooter X', category: 'Arcade', price: 120, plays: 9, revenue: 1080, status: 'Offline' }
-                ]) await dbPut('machines', m);
-            }
-            const txs = await dbGetAll('transactions');
-            if (txs.length === 0) {
-                const now = new Date().toISOString();
-                for (const t of [
-                    { txId: 'TXN-9001', type: 'RECHARGE', cardId: 'ARC-1001', machineId: '-', machineName: '-', amount: 1000, status: 'SUCCESS', timestamp: now },
-                    { txId: 'TXN-9002', type: 'GAME_PLAY', cardId: 'ARC-1001', machineId: 'MCH-02', machineName: 'Cyber Drift Racing', amount: 150, status: 'SUCCESS', timestamp: now },
-                    { txId: 'TXN-9003', type: 'RECHARGE', cardId: 'ARC-1002', machineId: '-', machineName: '-', amount: 600, status: 'SUCCESS', timestamp: now }
-                ]) await dbPut('transactions', t);
-            }
-        }
-
+        /* =========================================
+           3. LOGIN & LOGOUT
+           ========================================= */
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            if (document.getElementById('login-user').value.trim() === 'admin' && document.getElementById('login-pass').value.trim() === 'admin123') {
-                sessionStorage.setItem('arcade_admin', 'true');
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+            if (u === 'admin' && p === 'admin123') {
                 document.getElementById('login-screen').style.display = 'none';
                 document.getElementById('app-wrapper').style.display = 'flex';
-                refreshAll();
-                showToast('Welcome back, Admin!', 'success');
+                renderAll();
+                showToast('Welcome to Thunder Game Zone!', 'success');
             } else {
                 showToast('Invalid credentials. Use admin / admin123', 'error');
             }
         });
 
         document.getElementById('logout-btn').addEventListener('click', () => {
-            sessionStorage.removeItem('arcade_admin');
             document.getElementById('app-wrapper').style.display = 'none';
             document.getElementById('login-screen').style.display = 'flex';
+            closeMobileSidebar();
         });
 
-        document.getElementById('mobile-toggle').addEventListener('click', () => {
-            document.getElementById('sidebar').classList.toggle('open');
-            document.getElementById('sidebar-backdrop').classList.toggle('open');
-        });
-
-        document.getElementById('sidebar-backdrop').addEventListener('click', () => {
-            document.getElementById('sidebar').classList.remove('open');
-            document.getElementById('sidebar-backdrop').classList.remove('open');
-        });
-
-        const viewTitles = { dashboard: 'Dashboard', monitoring: 'Virtual Arcade Monitoring', swipe: 'Card Swipe', customers: 'Customers', recharge: 'Recharge', machines: 'Game Machines', transactions: 'Transactions', reports: 'Reports', settings: 'Settings' };
-
-        function switchView(viewId) {
-            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById('view-' + viewId).classList.add('active');
-            document.querySelector(`.nav-btn[data-view="${viewId}"]`).classList.add('active');
-            document.getElementById('page-title').textContent = viewTitles[viewId] || 'Dashboard';
-            document.getElementById('sidebar').classList.remove('open');
-            document.getElementById('sidebar-backdrop').classList.remove('open');
-            refreshAll();
+        /* =========================================
+           4. RENDER FUNCTIONS
+           ========================================= */
+        function renderAll() {
+            renderDashboard();
+            renderFloorGrid();
+            renderSwipeSelects();
+            renderCustomers();
+            renderRechargeSelect();
+            renderMachinesTable();
+            renderTransactions();
+            renderReports();
         }
 
-        document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
-
-        async function refreshAll() {
-            const [customers, machines, transactions] = await Promise.all([dbGetAll('customers'), dbGetAll('machines'), dbGetAll('transactions')]);
-            cachedCustomers = customers;
-            cachedMachines = machines;
-            transactions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-            renderDashboard(customers, machines, transactions);
-            renderFloorMonitor(machines);
-            renderSwipeSelects(machines);
-            updateSwipePreview();
-            renderCustomers(customers);
-            renderRechargeSelect(customers);
-            renderMachinesTable(machines);
-            renderTransactions(transactions);
-            renderReports(customers, machines, transactions);
-        }
-
-        function renderDashboard(customers, machines, transactions) {
-            const today = new Date().toISOString().slice(0, 10);
-            const activeCards = customers.filter(c => c.status === 'Active').length;
-            const blockedCards = customers.filter(c => c.status === 'Blocked').length;
-            const todayRecharges = transactions.filter(t => t.type === 'RECHARGE' && t.status === 'SUCCESS' && t.timestamp.startsWith(today));
-            const todayRechargeAmount = todayRecharges.reduce((sum, t) => sum + t.amount, 0);
-            const todayPlays = transactions.filter(t => t.type === 'GAME_PLAY' && t.status === 'SUCCESS' && t.timestamp.startsWith(today));
-            const todayGameRevenue = todayPlays.reduce((sum, t) => sum + t.amount, 0);
-            const totalPlays = machines.reduce((sum, m) => sum + m.plays, 0);
-            const availMachines = machines.filter(m => m.status === 'Available').length;
-            const offMachines = machines.filter(m => m.status === 'Offline').length;
-            const maintMachines = machines.filter(m => m.status === 'Maintenance').length;
+        function renderDashboard() {
+            const totalRevenue = state.machines.reduce((s, m) => s + m.revenue, 0);
+            const totalPlays = state.machines.reduce((s, m) => s + m.plays, 0);
+            const totalRecharges = state.transactions.filter(t => t.type === 'RECHARGE').reduce((s, t) => s + t.amount, 0);
+            const activeMachines = state.machines.filter(m => m.status === 'Available' || m.status === 'Playing').length;
 
             document.getElementById('dashboard-kpis').innerHTML = `
-                <div class="kpi-card"><div class="kpi-header"><span>Total Cards Issued</span><span class="badge badge-info">CARDS</span></div><div class="kpi-value">${customers.length}</div><div class="kpi-sub purple">${activeCards} Active • ${blockedCards} Blocked</div></div>
-                <div class="kpi-card"><div class="kpi-header"><span>Recharge Today</span><span class="badge badge-info">WALLET</span></div><div class="kpi-value" style="color:var(--accent-cyan);">${formatINR(todayRechargeAmount)}</div><div class="kpi-sub blue">${todayRecharges.length} Cards Recharged</div></div>
-                <div class="kpi-card"><div class="kpi-header"><span>Game Revenue Today</span><span class="badge badge-success">EARNED</span></div><div class="kpi-value" style="color:#f472b6;">${formatINR(todayGameRevenue)}</div><div class="kpi-sub">${totalPlays} Total Successful Plays</div></div>
-                <div class="kpi-card"><div class="kpi-header"><span>Machine Status</span><span class="badge badge-warning">FLOOR</span></div><div class="kpi-value">${machines.length}</div><div class="kpi-sub purple">${availMachines} Available • ${maintMachines} Maint • ${offMachines} Offline</div></div>
+                <div class="kpi-card"><div class="kpi-header"><span>Total Game Revenue</span><span>💰</span></div><div class="kpi-value">₹${totalRevenue.toLocaleString()}</div></div>
+                <div class="kpi-card"><div class="kpi-header"><span>Recharge Collections</span><span>⚡</span></div><div class="kpi-value">₹${totalRecharges.toLocaleString()}</div></div>
+                <div class="kpi-card"><div class="kpi-header"><span>Total Plays</span><span>🎮</span></div><div class="kpi-value">${totalPlays}</div></div>
+                <div class="kpi-card"><div class="kpi-header"><span>Online Machines</span><span>🟢</span></div><div class="kpi-value">${activeMachines}/${state.machines.length}</div></div>
             `;
 
-            const maxRev = Math.max(...machines.map(m => m.revenue), 1);
-            document.getElementById('dashboard-revenue-bars').innerHTML = machines.map(m => `
-                <div class="bar-row"><div class="bar-label"><span>${m.name}</span><strong>${formatINR(m.revenue)} (${m.plays} plays)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${(m.revenue / maxRev) * 100}%"></div></div></div>
+            const maxRev = Math.max(...state.machines.map(m => m.revenue), 1);
+            document.getElementById('dashboard-revenue-bars').innerHTML = state.machines.map(m => `
+                <div class="bar-row">
+                    <div class="bar-label"><span>${m.name}</span><strong>₹${m.revenue.toLocaleString()}</strong></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${Math.round((m.revenue / maxRev) * 100)}%"></div></div>
+                </div>
             `).join('');
 
-            document.getElementById('dashboard-recent-tx').innerHTML = transactions.slice(0, 5).map(t => `
-                <tr><td><code>${t.txId}</code></td><td><span class="badge ${t.type === 'RECHARGE' ? 'badge-info' : 'badge-success'}">${t.type}</span></td><td>${t.cardId}</td><td><strong>${formatINR(t.amount)}</strong></td></tr>
-            `).join('') || '<tr><td colspan="4">No transactions yet.</td></tr>';
+            document.getElementById('dashboard-recent-tx').innerHTML = state.transactions.slice(0, 6).map(t => `
+                <tr>
+                    <td><code>${t.id}</code></td>
+                    <td><span class="badge ${t.type === 'RECHARGE' ? 'badge-success' : 'badge-info'}">${t.type}</span></td>
+                    <td>${t.cardId}</td>
+                    <td><strong>₹${t.amount}</strong></td>
+                </tr>
+            `).join('');
         }
 
-        function getCategoryPhoto2D(cat) {
-            if (cat === 'VR Arena') return 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=900&q=80';
-            if (cat === 'Racing Sim') return 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80';
-            if (cat === 'Kids Play') return 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80';
-            return 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80';
-        }
-
-        function renderFloorMonitor(machines) {
-            const now = Date.now();
-            document.getElementById('floor-grid').innerHTML = machines.map(m => {
-                const isPlaying = activePlayingMachines[m.machineId] && activePlayingMachines[m.machineId] > now;
-                const displayStatus = isPlaying ? 'Playing' : m.status;
-                const badgeClass = isPlaying ? 'badge-info' : m.status === 'Available' ? 'badge-success' : m.status === 'Maintenance' ? 'badge-warning' : 'badge-danger';
+        function renderFloorGrid() {
+            document.getElementById('floor-grid').innerHTML = state.machines.map(m => {
+                const badgeClass = m.status === 'Available' ? 'badge-success' : m.status === 'Playing' ? 'badge-info' : m.status === 'Maintenance' ? 'badge-warning' : 'badge-danger';
                 return `
-                <div class="machine-floor-card status-${displayStatus}" onclick="openMachineModal('${m.machineId}')">
-                    <div class="machine-full-art">
-                        <img src="${getCategoryPhoto2D(m.category)}" alt="${m.name}" class="machine-photo-2d">
-                        <span class="badge machine-badge-float ${badgeClass}"><span class="status-dot ${m.status}"></span> ${isPlaying ? '⚡ Playing Now' : m.status}</span>
+                    <div class="machine-floor-card status-${m.status}" onclick="openMachineModal('${m.id}')">
+                        <div class="machine-full-art">
+                            <img src="${m.img}" onerror="this.src='https://placehold.co/600x360/1e0b36/00e5ff?text=${encodeURIComponent(m.name)}'" alt="${m.name}" class="machine-photo-2d">
+                            <span class="badge ${badgeClass} machine-badge-float"><span class="status-dot"></span>${m.status}</span>
+                        </div>
+                        <div class="machine-card-body">
+                            <div style="font-weight:700; margin-bottom:0.2rem;">${m.name}</div>
+                            <div style="font-size:0.78rem; color:var(--text-secondary); display:flex; justify-content:space-between;">
+                                <span>${m.category}</span>
+                                <strong>₹${m.price} / play</strong>
+                            </div>
+                        </div>
                     </div>
-                    <div class="machine-card-body">
-                        <div style="font-size: 0.78rem; font-weight:600; color:#c084fc;">${m.machineId} • ${m.category}</div>
-                        <div style="font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0; color:#fdf4ff;">${m.name}</div>
-                        <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:#f472b6; margin-top:0.5rem;"><span>${formatINR(m.price)}/play</span><strong style="color:#38bdf8;">${formatINR(m.revenue)}</strong></div>
-                    </div>
-                </div>`;
+                `;
             }).join('');
         }
 
-        async function openMachineModal(machineId) {
-            const m = await dbGet('machines', machineId);
+        function openMachineModal(id) {
+            const m = state.machines.find(x => x.id === id);
             if (!m) return;
-            document.getElementById('modal-title').textContent = `${m.name} (${m.machineId})`;
-            document.getElementById('modal-body').innerHTML = `
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1.25rem;">
-                    <div class="kpi-card"><div class="kpi-header">Category</div><div>${m.category}</div></div>
-                    <div class="kpi-card"><div class="kpi-header">Price/Play</div><div>${formatINR(m.price)}</div></div>
-                    <div class="kpi-card"><div class="kpi-header">Total Plays</div><div>${m.plays}</div></div>
-                    <div class="kpi-card"><div class="kpi-header">Revenue</div><div style="color:var(--success); font-weight:700;">${formatINR(m.revenue)}</div></div>
-                </div>
-                <div class="form-group"><label>Change Operational Status</label><div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><button class="btn btn-success btn-sm" onclick="quickStatus('${m.machineId}', 'Available')">Available</button><button class="btn btn-warning btn-sm" onclick="quickStatus('${m.machineId}', 'Maintenance')">Maintenance</button><button class="btn btn-danger btn-sm" onclick="quickStatus('${m.machineId}', 'Offline')">Offline</button></div></div>
+            selectedModalMachineId = id;
+            document.getElementById('modal-machine-name').textContent = m.name;
+            document.getElementById('modal-machine-details').innerHTML = `
+                <div><strong>Machine ID:</strong> ${m.id}</div>
+                <div><strong>Category:</strong> ${m.category}</div>
+                <div><strong>Price / Play:</strong> ₹${m.price}</div>
+                <div><strong>Total Plays:</strong> ${m.plays}</div>
+                <div><strong>Revenue Earned:</strong> ₹${m.revenue.toLocaleString()}</div>
+                <div><strong>Current Status:</strong> ${m.status}</div>
             `;
-            document.getElementById('detail-modal').classList.add('open');
+            document.getElementById('machine-modal').classList.add('open');
         }
 
-        async function quickStatus(machineId, status) {
-            const m = await dbGet('machines', machineId);
-            if (!m) return;
-            m.status = status;
-            await dbPut('machines', m);
-            closeModal();
-            refreshAll();
-            showToast(`${m.name} status updated to ${status}`, 'success');
+        function closeMachineModal() {
+            document.getElementById('machine-modal').classList.remove('open');
         }
 
-        function closeModal() { document.getElementById('detail-modal').classList.remove('open'); }
+        function updateModalMachineStatus(status) {
+            const m = state.machines.find(x => x.id === selectedModalMachineId);
+            if (m) {
+                m.status = status;
+                saveState();
+                renderAll();
+                closeMachineModal();
+                showToast(`${m.name} set to ${status}`, 'success');
+            }
+        }
 
-        function renderSwipeSelects(machines) {
+        function renderSwipeSelects() {
             const sel = document.getElementById('swipe-machine');
             const prev = sel.value;
-            sel.innerHTML = machines.map(m => `<option value="${m.machineId}">${m.machineId} - ${m.name} (${formatINR(m.price)}) [${m.status}]</option>`).join('');
+            sel.innerHTML = state.machines.map(m => `<option value="${m.id}">${m.name} (₹${m.price}) - ${m.status}</option>`).join('');
             if (prev) sel.value = prev;
+            updateSwipePreview();
         }
 
         function updateSwipePreview() {
-            const machineId = document.getElementById('swipe-machine').value;
-            const cardId = document.getElementById('swipe-card-id').value.trim().toUpperCase();
-            const m = cachedMachines.find(x => x.machineId === machineId);
-            const c = cachedCustomers.find(x => x.cardId === cardId);
-            const priceEl = document.getElementById('swipe-machine-price');
-            const balEl = document.getElementById('swipe-card-balance');
-            if (priceEl) priceEl.textContent = m ? formatINR(m.price) : '—';
-            if (balEl) balEl.textContent = c ? `${formatINR(c.balance)} (${c.status})` : (cardId ? 'Not Found' : '—');
+            const mId = document.getElementById('swipe-machine').value;
+            const cId = document.getElementById('swipe-card-id').value.trim().toUpperCase();
+            const m = state.machines.find(x => x.id === mId);
+            const c = state.customers.find(x => x.cardId === cId);
+            document.getElementById('swipe-machine-price').textContent = m ? `₹${m.price}` : '—';
+            document.getElementById('swipe-card-balance').textContent = c ? `₹${c.balance}` : 'Not Found';
         }
 
-        function applyClubTitle() {
-            const val = document.getElementById('settings-club-title').value.trim() || 'Thunder Game Zone';
-            document.querySelectorAll('.brand-badge span').forEach(el => { el.textContent = val; });
-            showToast('Header label updated!', 'success');
-        }
-
-        document.getElementById('swipe-form').addEventListener('submit', async (e) => {
+        document.getElementById('swipe-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            if (swipeInProgress) return;
-            swipeInProgress = true;
-            const resBox = document.getElementById('swipe-result');
-            try {
-                const machineId = document.getElementById('swipe-machine').value;
-                const cardId = document.getElementById('swipe-card-id').value.trim().toUpperCase();
-                const [machine, card] = await Promise.all([dbGet('machines', machineId), dbGet('customers', cardId)]);
-                if (!card) { resBox.innerHTML = `<div class="toast error" style="max-width:100%;">❌ Invalid Card ID (${cardId}).</div>`; return; }
-                if (card.status !== 'Active') { resBox.innerHTML = `<div class="toast error" style="max-width:100%;">❌ Card ${cardId} is Blocked.</div>`; return; }
-                if (!machine || machine.status !== 'Available') { resBox.innerHTML = `<div class="toast warning" style="max-width:100%;">⚠️ Machine is ${machine ? machine.status : 'Unavailable'}.</div>`; return; }
-                if (card.balance < machine.price) { resBox.innerHTML = `<div class="toast error" style="max-width:100%;">❌ Insufficient balance (${formatINR(card.balance)}).</div>`; return; }
-                card.balance -= machine.price;
-                machine.plays += 1;
-                machine.revenue += machine.price;
-                const txRecord = { txId: 'TXN-' + Date.now().toString().slice(-6), type: 'GAME_PLAY', cardId: card.cardId, machineId: machine.machineId, machineName: machine.name, amount: machine.price, status: 'SUCCESS', timestamp: new Date().toISOString() };
-                await Promise.all([dbPut('customers', card), dbPut('machines', machine), dbPut('transactions', txRecord)]);
-                activePlayingMachines[machine.machineId] = Date.now() + 12000;
-                setTimeout(() => { delete activePlayingMachines[machine.machineId]; if (db) refreshAll(); }, 12100);
-                resBox.innerHTML = `<div class="toast success" style="max-width:100%;">✅ Authorized! <strong>Playing Now</strong> on ${machine.name}. Deducted ${formatINR(machine.price)} from ${card.cardId}. Balance: <strong>${formatINR(card.balance)}</strong></div>`;
-                showToast('Swipe authorized — Playing Now!', 'success');
-                refreshAll();
-            } finally {
-                setTimeout(() => { swipeInProgress = false; }, 600);
-            }
+            const mId = document.getElementById('swipe-machine').value;
+            const cId = document.getElementById('swipe-card-id').value.trim().toUpperCase();
+            const m = state.machines.find(x => x.id === mId);
+            const c = state.customers.find(x => x.cardId === cId);
+            const res = document.getElementById('swipe-result');
+
+            if (!c) { res.innerHTML = `<div class="toast error">Card ${cId} not found.</div>`; return; }
+            if (c.status === 'Blocked') { res.innerHTML = `<div class="toast error">Card ${cId} is blocked.</div>`; return; }
+            if (!m || m.status === 'Offline' || m.status === 'Maintenance') { res.innerHTML = `<div class="toast warning">Machine is ${m ? m.status : 'unavailable'}.</div>`; return; }
+            if (c.balance < m.price) { res.innerHTML = `<div class="toast error">Insufficient balance (₹${c.balance} < ₹${m.price}).</div>`; return; }
+
+            c.balance -= m.price;
+            m.plays += 1;
+            m.revenue += m.price;
+            const txId = `TX-${Math.floor(1000 + Math.random() * 9000)}`;
+            state.transactions.unshift({
+                id: txId,
+                time: new Date().toLocaleString(),
+                type: 'GAME_PLAY',
+                cardId: c.cardId,
+                machine: m.name,
+                amount: m.price,
+                status: 'SUCCESS'
+            });
+            saveState();
+            renderAll();
+            res.innerHTML = `<div class="receipt-box"><strong>✅ Authorized!</strong><br>Ref: ${txId}<br>Card: ${c.cardId} (${c.name})<br>Game: ${m.name}<br>Deducted: ₹${m.price} | New Balance: <strong>₹${c.balance}</strong></div>`;
+            showToast(`Play authorized on ${m.name}`, 'success');
         });
 
-        document.getElementById('customer-form').addEventListener('submit', async (e) => {
+        function renderCustomers() {
+            const q = document.getElementById('customer-search').value.trim().toLowerCase();
+            const list = state.customers.filter(c =>
+                c.name.toLowerCase().includes(q) ||
+                c.cardId.toLowerCase().includes(q) ||
+                c.mobile.includes(q)
+            );
+            document.getElementById('customers-table-body').innerHTML = list.map(c => `
+                <tr>
+                    <td><code>${c.cardId}</code></td>
+                    <td>${c.name}</td>
+                    <td>${c.mobile}</td>
+                    <td><strong>₹${c.balance}</strong></td>
+                    <td><span class="badge ${c.status === 'Active' ? 'badge-success' : 'badge-danger'}">${c.status}</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="toggleCardStatus('${c.cardId}')">${c.status === 'Active' ? 'Block' : 'Unblock'}</button></td>
+                </tr>
+            `).join('');
+        }
+        document.getElementById('customer-search').addEventListener('input', renderCustomers);
+
+        function toggleCardStatus(cardId) {
+            const c = state.customers.find(x => x.cardId === cardId);
+            if (!c) return;
+            c.status = c.status === 'Active' ? 'Blocked' : 'Active';
+            saveState();
+            renderAll();
+            showToast(`Card ${cardId} is now ${c.status}.`, 'info');
+        }
+
+        document.getElementById('customer-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const name = document.getElementById('cust-name').value.trim();
             const mobile = document.getElementById('cust-mobile').value.trim();
-            const balance = Math.max(0, Number(document.getElementById('cust-balance').value));
-            const customers = await dbGetAll('customers');
-            const newId = 'ARC-' + (1001 + customers.length);
-            await dbPut('customers', { cardId: newId, name, mobile, balance, status: 'Active', createdAt: new Date().toISOString() });
-            if (balance > 0) await dbPut('transactions', { txId: 'TXN-' + Date.now().toString().slice(-6), type: 'RECHARGE', cardId: newId, machineId: '-', machineName: 'Initial Deposit', amount: balance, status: 'SUCCESS', timestamp: new Date().toISOString() });
+            const balance = Number(document.getElementById('cust-balance').value) || 0;
+            const nextNum = 1001 + state.customers.length + Math.floor(Math.random() * 50);
+            const cardId = `ARC-${nextNum}`;
+            state.customers.unshift({ cardId, name, mobile, balance, status: 'Active' });
+            saveState();
+            renderAll();
             e.target.reset();
-            showToast(`Card ${newId} issued!`, 'success');
-            refreshAll();
+            showToast(`Issued ${cardId} to ${name}`, 'success');
         });
 
-        function renderCustomers(customers) {
-            const q = document.getElementById('customer-search').value.toLowerCase();
-            const filtered = customers.filter(c => c.name.toLowerCase().includes(q) || c.cardId.toLowerCase().includes(q) || c.mobile.includes(q));
-            document.getElementById('customers-table-body').innerHTML = filtered.map(c => `
-                <tr><td><code>${c.cardId}</code></td><td><strong>${c.name}</strong></td><td>${c.mobile}</td><td style="color:var(--accent-cyan); font-weight:700;">${formatINR(c.balance)}</td><td><span class="badge ${c.status === 'Active' ? 'badge-success' : 'badge-danger'}">${c.status}</span></td><td style="display:flex; gap:0.4rem; flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="openEditCustomerModal('${c.cardId}')">Edit</button><button class="btn btn-sm ${c.status === 'Active' ? 'btn-danger' : 'btn-success'}" onclick="toggleCardStatus('${c.cardId}')">${c.status === 'Active' ? 'Block' : 'Activate'}</button></td></tr>
-            `).join('');
+        function renderRechargeSelect() {
+            const sel = document.getElementById('recharge-card-select');
+            const prev = sel.value;
+            sel.innerHTML = state.customers.map(c => `<option value="${c.cardId}">${c.cardId} - ${c.name} (₹${c.balance})</option>`).join('');
+            if (prev) sel.value = prev;
         }
 
-        async function openEditCustomerModal(cardId) {
-            const c = await dbGet('customers', cardId);
-            if (!c) return;
-            document.getElementById('modal-title').textContent = `Edit Customer (${c.cardId})`;
-            document.getElementById('modal-body').innerHTML = `
-                <form id="edit-customer-form">
-                    <div class="form-group"><label for="edit-cust-name">Full Name</label><input type="text" id="edit-cust-name" value="${c.name}" required></div>
-                    <div class="form-group"><label for="edit-cust-mobile">Mobile Number</label><input type="tel" id="edit-cust-mobile" value="${c.mobile}" required></div>
-                    <div class="form-group"><label for="edit-cust-status">Card Status</label><select id="edit-cust-status"><option value="Active" ${c.status === 'Active' ? 'selected' : ''}>Active</option><option value="Blocked" ${c.status === 'Blocked' ? 'selected' : ''}>Blocked</option></select></div>
-                    <button type="submit" class="btn btn-primary" style="width:100%;">Save Changes</button>
-                </form>`;
-            document.getElementById('detail-modal').classList.add('open');
-            document.getElementById('edit-customer-form').addEventListener('submit', async (ev) => {
-                ev.preventDefault();
-                c.name = document.getElementById('edit-cust-name').value.trim();
-                c.mobile = document.getElementById('edit-cust-mobile').value.trim();
-                c.status = document.getElementById('edit-cust-status').value;
-                await dbPut('customers', c);
-                closeModal();
-                refreshAll();
-                showToast(`Updated customer ${c.cardId}`, 'success');
-            }, { once: true });
+        function setRechargeAmount(amt) {
+            document.getElementById('recharge-amount').value = amt;
         }
 
-        document.getElementById('customer-search').addEventListener('input', () => refreshAll());
-
-        async function toggleCardStatus(cardId) {
-            const c = await dbGet('customers', cardId);
-            if (!c) return;
-            c.status = c.status === 'Active' ? 'Blocked' : 'Active';
-            await dbPut('customers', c);
-            showToast(`Card ${cardId} is now ${c.status}`, 'warning');
-            refreshAll();
-        }
-
-        function renderRechargeSelect(customers) {
-            document.getElementById('recharge-card-select').innerHTML = customers.map(c => `<option value="${c.cardId}">${c.cardId} - ${c.name} (Bal: ${formatINR(c.balance)})</option>`).join('');
-        }
-
-        function setRechargeAmount(amt) { document.getElementById('recharge-amount').value = amt; }
-
-        document.getElementById('recharge-form').addEventListener('submit', async (e) => {
+        document.getElementById('recharge-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const cardId = document.getElementById('recharge-card-select').value;
             const amount = Number(document.getElementById('recharge-amount').value);
-            if (amount <= 0) return;
-            const card = await dbGet('customers', cardId);
-            if (!card) return;
-            card.balance += amount;
-            const tx = { txId: 'TXN-' + Date.now().toString().slice(-6), type: 'RECHARGE', cardId: card.cardId, machineId: '-', machineName: 'Recharge Desk', amount, status: 'SUCCESS', timestamp: new Date().toISOString() };
-            await Promise.all([dbPut('customers', card), dbPut('transactions', tx)]);
-            document.getElementById('recharge-receipt-content').innerHTML = `<div style="background:var(--bg-input); padding:1.25rem; border-radius:8px; border:1px solid var(--border-color);"><div style="color:var(--success); font-weight:700; margin-bottom:0.5rem;">✓ Recharge Successful</div><div><strong>Receipt Ref:</strong> ${tx.txId}</div><div><strong>Customer:</strong> ${card.name} (${card.cardId})</div><div><strong>Amount:</strong> ${formatINR(amount)}</div><div><strong>New Balance:</strong> ${formatINR(card.balance)}</div></div>`;
-            showToast(`Recharged ${formatINR(amount)} to ${cardId}`, 'success');
-            refreshAll();
-        });
-
-        document.getElementById('machine-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const editId = document.getElementById('edit-machine-id').value;
-            const name = document.getElementById('mach-name').value.trim();
-            const category = document.getElementById('mach-category').value;
-            const price = Math.max(1, Number(document.getElementById('mach-price').value));
-            const status = document.getElementById('mach-status').value;
-            if (editId) {
-                const existing = await dbGet('machines', editId);
-                existing.name = name; existing.category = category; existing.price = price; existing.status = status;
-                await dbPut('machines', existing);
-                showToast(`Updated ${editId}`, 'success');
-            } else {
-                const machines = await dbGetAll('machines');
-                const machineId = 'MCH-0' + (machines.length + 1);
-                await dbPut('machines', { machineId, name, category, price, plays: 0, revenue: 0, status });
-                showToast(`Added ${machineId}`, 'success');
-            }
-            document.getElementById('edit-machine-id').value = '';
-            document.getElementById('machine-form-title').textContent = 'Add New Game Machine';
-            e.target.reset();
-            refreshAll();
-        });
-
-        function renderMachinesTable(machines) {
-            renderMachineSuggestions(machines);
-            document.getElementById('machines-table-body').innerHTML = machines.map(m => `
-                <tr><td><code>${m.machineId}</code></td><td><strong>${m.name}</strong></td><td>${m.category}</td><td>${formatINR(m.price)}</td><td>${m.plays}</td><td style="color:var(--success); font-weight:700;">${formatINR(m.revenue)}</td><td><span class="badge ${m.status === 'Available' ? 'badge-success' : m.status === 'Maintenance' ? 'badge-warning' : 'badge-danger'}">${m.status}</span></td><td><button class="btn btn-outline btn-sm" onclick="editMachine('${m.machineId}')">Edit</button></td></tr>
-            `).join('');
-        }
-
-        function renderMachineSuggestions(machines) {
-            const defaults = [
-                'VR Beat Saber Arena',
-                'Cyber Drift Racing',
-                'Air Hockey Pro',
-                'Soft Play Castle',
-                'Zombie Shooter X',
-                '360 Rollercoaster VR',
-                'Moto GP Simulator'
-            ];
-            const names = Array.from(new Set([
-                ...(machines || []).map(m => m.name).filter(Boolean),
-                ...defaults
-            ]));
-
-            const selectEl = document.getElementById('mach-name');
-            if (selectEl) {
-                const current = selectEl.value;
-                selectEl.innerHTML = names.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('');
-                if (current && names.includes(current)) {
-                    selectEl.value = current;
-                }
-            }
-        }
-
-        function onMachineNameChange() {
-            const selectEl = document.getElementById('mach-name');
-            if (!selectEl) return;
-            const name = selectEl.value;
-            const matched = cachedMachines.find(m => m.name.toLowerCase() === name.toLowerCase());
-            if (matched) {
-                const catEl = document.getElementById('mach-category');
-                const priceEl = document.getElementById('mach-price');
-                if (catEl && matched.category) catEl.value = matched.category;
-                if (priceEl && matched.price) priceEl.value = matched.price;
-            }
-        }
-
-        async function editMachine(id) {
-            const m = await dbGet('machines', id);
-            if (!m) return;
-            document.getElementById('edit-machine-id').value = m.machineId;
-            renderMachineSuggestions([...cachedMachines, m]);
-            document.getElementById('mach-name').value = m.name;
-            document.getElementById('mach-category').value = m.category;
-            document.getElementById('mach-price').value = m.price;
-            document.getElementById('mach-status').value = m.status;
-            document.getElementById('machine-form-title').textContent = `Edit Machine (${m.machineId})`;
-        }
-
-        document.getElementById('tx-filter').addEventListener('change', () => refreshAll());
-
-        function renderTransactions(transactions) {
-            const filter = document.getElementById('tx-filter').value;
-            const list = filter === 'ALL' ? transactions : transactions.filter(t => t.type === filter);
-            document.getElementById('transactions-table-body').innerHTML = list.map(t => `
-                <tr><td><code>${t.txId}</code></td><td>${new Date(t.timestamp).toLocaleString('en-IN')}</td><td><span class="badge ${t.type === 'RECHARGE' ? 'badge-info' : 'badge-success'}">${t.type}</span></td><td>${t.cardId}</td><td>${t.machineName}</td><td><strong>${formatINR(t.amount)}</strong></td><td><span class="badge badge-success">${t.status}</span></td></tr>
-            `).join('');
-        }
-
-        function renderReports(customers, machines, transactions) {
-            const totalRecharge = transactions.filter(t => t.type === 'RECHARGE').reduce((s, t) => s + t.amount, 0);
-            const totalGameRev = machines.reduce((s, m) => s + m.revenue, 0);
-            const totalWalletLiability = customers.reduce((s, c) => s + c.balance, 0);
-            document.getElementById('reports-summary-kpis').innerHTML = `
-                <div class="kpi-card"><div class="kpi-header">Total Recharge Collections</div><div class="kpi-value" style="color:var(--accent-cyan);">${formatINR(totalRecharge)}</div><div class="kpi-sub">Tracked separately from earned revenue</div></div>
-                <div class="kpi-card"><div class="kpi-header">Earned Game Revenue</div><div class="kpi-value" style="color:var(--success);">${formatINR(totalGameRev)}</div><div class="kpi-sub">Successful machine deductions only</div></div>
-                <div class="kpi-card"><div class="kpi-header">Customer Wallet Liability</div><div class="kpi-value">${formatINR(totalWalletLiability)}</div><div class="kpi-sub">Unspent credits across all cards</div></div>
+            const c = state.customers.find(x => x.cardId === cardId);
+            if (!c || amount <= 0) return;
+            c.balance += amount;
+            const txId = `TX-${Math.floor(1000 + Math.random() * 9000)}`;
+            state.transactions.unshift({
+                id: txId,
+                time: new Date().toLocaleString(),
+                type: 'RECHARGE',
+                cardId: c.cardId,
+                machine: 'Counter Desk',
+                amount,
+                status: 'SUCCESS'
+            });
+            saveState();
+            renderAll();
+            document.getElementById('recharge-receipt-content').innerHTML = `
+                <div class="receipt-box">
+                    <strong>⚡ Recharge Receipt</strong><br>
+                    Ref ID: <code>${txId}</code><br>
+                    Customer: ${c.name} (${c.cardId})<br>
+                    Amount Added: <strong>₹${amount}</strong><br>
+                    Updated Balance: <strong>₹${c.balance}</strong>
+                </div>
             `;
-            const ranked = [...machines].sort((a, b) => b.plays - a.plays);
-            document.getElementById('reports-games-body').innerHTML = ranked.map((m, i) => `
-                <tr><td><strong>#${i + 1}</strong></td><td>${m.name}</td><td>${m.category}</td><td>${m.plays}</td><td style="color:var(--success); font-weight:700;">${formatINR(m.revenue)}</td></tr>
+            showToast(`Recharged ${c.cardId} with ₹${amount}`, 'success');
+        });
+
+        function renderMachinesTable() {
+            document.getElementById('machines-table-body').innerHTML = state.machines.map(m => `
+                <tr>
+                    <td><code>${m.id}</code></td>
+                    <td>${m.name}</td>
+                    <td>${m.category}</td>
+                    <td>₹${m.price}</td>
+                    <td>${m.plays}</td>
+                    <td><strong>₹${m.revenue.toLocaleString()}</strong></td>
+                    <td><span class="badge ${m.status === 'Available' ? 'badge-success' : m.status === 'Playing' ? 'badge-info' : m.status === 'Maintenance' ? 'badge-warning' : 'badge-danger'}">${m.status}</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="openMachineModal('${m.id}')">Manage</button></td>
+                </tr>
             `).join('');
         }
 
-        async function exportTransactionsCSV() {
-            const txs = await dbGetAll('transactions');
-            const headers = ['TxID', 'DateTime', 'Type', 'CardID', 'MachineID', 'MachineName', 'AmountINR', 'Status'];
-            const rows = txs.map(t => [t.txId, t.timestamp, t.type, t.cardId, t.machineId, `"${t.machineName}"`, t.amount, t.status].join(','));
-            const csv = [headers.join(','), ...rows].join('\n');
+        document.getElementById('machine-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('mach-name').value;
+            const category = document.getElementById('mach-category').value;
+            const price = Number(document.getElementById('mach-price').value) || 100;
+            const status = document.getElementById('mach-status').value;
+            const id = `M-${101 + state.machines.length}`;
+            state.machines.push({
+                id, name, category, price, plays: 0, revenue: 0, status,
+                img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80'
+            });
+            saveState();
+            renderAll();
+            showToast(`Added ${name} (${id})`, 'success');
+        });
+
+        function renderTransactions() {
+            const filter = document.getElementById('tx-filter').value;
+            const list = filter === 'ALL' ? state.transactions : state.transactions.filter(t => t.type === filter);
+            document.getElementById('transactions-table-body').innerHTML = list.map(t => `
+                <tr>
+                    <td><code>${t.id}</code></td>
+                    <td>${t.time}</td>
+                    <td><span class="badge ${t.type === 'RECHARGE' ? 'badge-success' : 'badge-info'}">${t.type}</span></td>
+                    <td>${t.cardId}</td>
+                    <td>${t.machine}</td>
+                    <td><strong>₹${t.amount}</strong></td>
+                    <td><span class="badge badge-success">${t.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderReports() {
+            const catMap = {};
+            state.machines.forEach(m => {
+                catMap[m.category] = (catMap[m.category] || 0) + m.revenue;
+            });
+            const maxCat = Math.max(...Object.values(catMap), 1);
+            document.getElementById('report-category-bars').innerHTML = Object.entries(catMap).map(([cat, rev]) => `
+                <div class="bar-row">
+                    <div class="bar-label"><span>${cat}</span><strong>₹${rev.toLocaleString()}</strong></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${Math.round((rev / maxCat) * 100)}%"></div></div>
+                </div>
+            `).join('');
+
+            const totalRev = state.machines.reduce((s, m) => s + m.revenue, 0);
+            const totalWallet = state.customers.reduce((s, c) => s + c.balance, 0);
+            document.getElementById('report-summary-box').innerHTML = `
+                <div class="kpi-card" style="margin:0;"><div class="kpi-header">Total Machine Revenue</div><div class="kpi-value">₹${totalRev.toLocaleString()}</div></div>
+                <div class="kpi-card" style="margin:0;"><div class="kpi-header">Active Wallet Liability</div><div class="kpi-value">₹${totalWallet.toLocaleString()}</div></div>
+            `;
+        }
+
+        function exportCSV() {
+            const rows = [['Ref ID', 'Time', 'Type', 'Card ID', 'Machine', 'Amount', 'Status']];
+            state.transactions.forEach(t => rows.push([t.id, t.time, t.type, t.cardId, t.machine, t.amount, t.status]));
+            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `arcade_transactions_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.download = 'thunder-game-zone-transactions.csv';
             a.click();
             URL.revokeObjectURL(url);
-            showToast('CSV transaction report exported!', 'success');
+            showToast('Transactions CSV exported!', 'success');
         }
 
-        window.addEventListener('DOMContentLoaded', async () => {
-            initLoginFruitGame();
-            try {
-                await initDB();
-            } catch (err) {
-                console.warn('IndexedDB unavailable:', err);
-                showToast('Running in preview mode without local database.', 'warning');
-            }
-            if (sessionStorage.getItem('arcade_admin') === 'true') {
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('app-wrapper').style.display = 'flex';
-                if (db) refreshAll();
-            }
-        });
-
-        function initLoginFruitGame() {
+        /* =========================================
+           5. RESPONSIVE NEON FRUIT CUTTING GAME (LOGIN PAGE)
+           ========================================= */
+        window.addEventListener('load', () => {
             const canvas = document.getElementById('login-race-canvas');
-            const loginScreen = document.getElementById('login-screen');
-            if (!canvas || !loginScreen) return;
+            const scoreBadge = document.getElementById('fruit-score-badge');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-
-            canvas.setAttribute('aria-label', 'Interactive Neon Fruit Cutting Game');
 
             const FRUIT_TYPES = [
-                { name: 'Watermelon', color: '#fb7185', rind: '#22c55e', radius: 30, points: 15 },
-                { name: 'Orange', color: '#fb923c', rind: '#ea580c', radius: 25, points: 10 },
-                { name: 'Dragonfruit', color: '#e879f9', rind: '#db2777', radius: 27, points: 20 },
-                { name: 'Neon Lime', color: '#a3e635', rind: '#65a30d', radius: 23, points: 12 },
-                { name: 'Cyber Berry', color: '#38bdf8', rind: '#0284c7', radius: 24, points: 15 }
+                { emoji: '🍉', color: '#ff35b8', glow: 'rgba(255,53,184,0.85)' },
+                { emoji: '🍊', color: '#fbbf24', glow: 'rgba(251,191,36,0.85)' },
+                { emoji: '🍋', color: '#fde047', glow: 'rgba(253,224,71,0.85)' },
+                { emoji: '🍇', color: '#a020f0', glow: 'rgba(160,32,240,0.85)' },
+                { emoji: '🍓', color: '#f43f5e', glow: 'rgba(244,63,94,0.85)' },
+                { emoji: '🥝', color: '#23e6c5', glow: 'rgba(35,230,197,0.85)' },
+                { emoji: '🍎', color: '#00e5ff', glow: 'rgba(0,229,255,0.85)' }
             ];
 
-            let width = 0;
-            let height = 0;
-            let arenaLeft = 24;
-            let arenaRight = 800;
-
-            let score = 0;
-            let bestScore = 0;
-            let lives = 3;
-            let gameState = 'RUNNING';
-            let lastTime = performance.now();
-            let spawnTimer = 0.35;
-
             let fruits = [];
-            let halves = [];
-            let particles = [];
+            let slices = [];
+            let juiceParticles = [];
             let bladeTrail = [];
-            let isSlicing = false;
-            let lastPointer = null;
+            let isPointerDown = false;
+            let score = 0;
+            let spawnTimer = 0;
 
-            function resize() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-                const reserveRight = width > 900 ? 405 : 24;
-                arenaLeft = 24;
-                arenaRight = Math.max(arenaLeft + 280, width - reserveRight);
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function spawnFruit() {
+                const isMobile = canvas.width < 640;
+                const maxSpawnX = isMobile ? canvas.width * 0.85 : canvas.width * 0.62;
+                const type = FRUIT_TYPES[Math.floor(Math.random() * FRUIT_TYPES.length)];
+                const radius = isMobile ? 26 : 34;
+                fruits.push({
+                    x: 60 + Math.random() * Math.max(120, maxSpawnX - 60),
+                    y: canvas.height + radius + 10,
+                    vx: (Math.random() - 0.5) * 4.5,
+                    vy: -(canvas.height * 0.017 + Math.random() * 5.2),
+                    r: radius,
+                    rot: Math.random() * Math.PI * 2,
+                    vrot: (Math.random() - 0.5) * 0.14,
+                    type,
+                    sliced: false
+                });
             }
 
-            function resetGame() {
-                score = 0;
-                lives = 3;
-                gameState = 'RUNNING';
-                spawnTimer = 0.25;
-                fruits = [];
-                halves = [];
-                particles = [];
-                bladeTrail = [];
-            }
-
-            function spawnWave() {
-                const count = 1 + Math.floor(Math.random() * 3);
-                const span = arenaRight - arenaLeft;
-                const gravity = 640;
-
-                for (let i = 0; i < count; i++) {
-                    const isBomb = Math.random() < 0.2;
-                    const type = FRUIT_TYPES[Math.floor(Math.random() * FRUIT_TYPES.length)];
-                    const radius = isBomb ? 26 : type.radius;
-                    const x = arenaLeft + radius + 24 + Math.random() * Math.max(40, span - (radius + 24) * 2);
-                    const y = height + radius + 12;
-                    const peakHeight = height * (0.28 + Math.random() * 0.34);
-                    const travelY = Math.max(160, y - peakHeight);
-                    const vy = -Math.sqrt(2 * gravity * travelY);
-                    const centerBias = (arenaLeft + span * 0.5 - x) * 0.28;
-                    const vx = centerBias + (Math.random() - 0.5) * 140;
-
-                    fruits.push({
-                        x, y, vx, vy,
-                        radius,
-                        isBomb,
-                        type,
-                        angle: Math.random() * Math.PI * 2,
-                        spin: (Math.random() - 0.5) * 6.5,
-                        sliced: false
-                    });
-                }
-            }
-
-            function segmentIntersectsCircle(x1, y1, x2, y2, cx, cy, r) {
-                const dx = x2 - x1;
-                const dy = y2 - y1;
-                const lenSq = dx * dx + dy * dy;
-                if (lenSq === 0) {
-                    return Math.hypot(cx - x1, cy - y1) <= r;
-                }
-                let t = ((cx - x1) * dx + (cy - y1) * dy) / lenSq;
-                t = Math.max(0, Math.min(1, t));
-                const px = x1 + t * dx;
-                const py = y1 + t * dy;
-                return Math.hypot(cx - px, cy - py) <= r;
-            }
-
-            function sliceFruit(fruit, slashAngle) {
-                if (fruit.sliced) return;
-                fruit.sliced = true;
-
-                if (fruit.isBomb) {
-                    for (let i = 0; i < 28; i++) {
-                        const a = (Math.PI * 2 * i) / 28 + Math.random() * 0.3;
-                        const sp = 120 + Math.random() * 280;
-                        particles.push({
-                            x: fruit.x, y: fruit.y,
-                            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-                            life: 0.65, maxLife: 0.65,
-                            color: i % 2 === 0 ? '#f43f5e' : '#fbbf24',
-                            size: 6
-                        });
-                    }
-                    lives -= 1;
-                    if (lives <= 0) {
-                        lives = 0;
-                        gameState = 'GAMEOVER';
-                    }
-                    return;
-                }
-
-                score += fruit.type.points;
-                if (score > bestScore) bestScore = score;
-
-                const perpX = -Math.sin(slashAngle);
-                const perpY = Math.cos(slashAngle);
-                for (const dir of [-1, 1]) {
-                    halves.push({
-                        x: fruit.x + perpX * dir * 6,
-                        y: fruit.y + perpY * dir * 6,
-                        vx: fruit.vx + perpX * dir * 135,
-                        vy: fruit.vy + perpY * dir * 90 - 60,
-                        radius: fruit.radius,
-                        color: fruit.type.color,
-                        rind: fruit.type.rind,
-                        angle: fruit.angle,
-                        spin: dir * (3.5 + Math.random() * 3),
-                        side: dir,
-                        life: 1.35
-                    });
-                }
-
+            function spawnJuice(x, y, color) {
                 for (let i = 0; i < 14; i++) {
-                    const a = slashAngle + (Math.random() - 0.5) * 1.6;
-                    const sp = 90 + Math.random() * 220;
-                    particles.push({
-                        x: fruit.x, y: fruit.y,
-                        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-                        life: 0.5, maxLife: 0.5,
-                        color: i % 3 === 0 ? '#ffffff' : fruit.type.color,
-                        size: 4.5
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 2 + Math.random() * 6;
+                    juiceParticles.push({
+                        x, y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        r: 2.5 + Math.random() * 4.5,
+                        color,
+                        alpha: 1
                     });
                 }
             }
 
-            function handleSliceMove(x, y) {
-                const now = performance.now();
-                bladeTrail.push({ x, y, time: now });
-                if (bladeTrail.length > 18) bladeTrail.shift();
+            function sliceAt(x, y) {
+                bladeTrail.push({ x, y, life: 1 });
+                if (bladeTrail.length > 22) bladeTrail.shift();
 
-                if (gameState !== 'RUNNING') return;
-
-                if (lastPointer) {
-                    const slashAngle = Math.atan2(y - lastPointer.y, x - lastPointer.x);
-                    for (const fruit of fruits) {
-                        if (!fruit.sliced && segmentIntersectsCircle(lastPointer.x, lastPointer.y, x, y, fruit.x, fruit.y, fruit.radius + 8)) {
-                            sliceFruit(fruit, slashAngle);
-                        }
+                fruits.forEach(f => {
+                    if (f.sliced) return;
+                    const dist = Math.hypot(x - f.x, y - f.y);
+                    if (dist < f.r + 18) {
+                        f.sliced = true;
+                        score += 10;
+                        if (scoreBadge) scoreBadge.textContent = `SCORE: ${score}`;
+                        spawnJuice(f.x, f.y, f.type.color);
+                        slices.push(
+                            { x: f.x - 10, y: f.y, vx: f.vx - 2.6, vy: f.vy - 1.5, rot: f.rot, vrot: -0.18, type: f.type, side: 'left', alpha: 1 },
+                            { x: f.x + 10, y: f.y, vx: f.vx + 2.6, vy: f.vy - 1.5, rot: f.rot, vrot: 0.18, type: f.type, side: 'right', alpha: 1 }
+                        );
                     }
-                }
-                lastPointer = { x, y };
+                });
             }
 
-            canvas.addEventListener('pointerdown', (e) => {
-                if (loginScreen.style.display === 'none') return;
-                if (gameState === 'GAMEOVER') {
-                    resetGame();
+            canvas.addEventListener('pointerdown', (e) => { isPointerDown = true; sliceAt(e.clientX, e.clientY); });
+            canvas.addEventListener('pointermove', (e) => { if (isPointerDown) sliceAt(e.clientX, e.clientY); });
+            window.addEventListener('pointerup', () => { isPointerDown = false; });
+
+            function animate() {
+                const loginVisible = document.getElementById('login-screen').style.display !== 'none';
+                const isDesktop = window.innerWidth > 900;
+                if (!loginVisible || !isDesktop) {
+                    requestAnimationFrame(animate);
                     return;
                 }
-                isSlicing = true;
-                lastPointer = { x: e.clientX, y: e.clientY };
-                handleSliceMove(e.clientX, e.clientY);
-            });
 
-            canvas.addEventListener('pointermove', (e) => {
-                if (loginScreen.style.display === 'none') return;
-                if (!isSlicing && e.buttons === 0) {
-                    lastPointer = { x: e.clientX, y: e.clientY };
-                    return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Spawn flying fruits periodically
+                spawnTimer++;
+                if (spawnTimer > 38) {
+                    spawnTimer = 0;
+                    const count = Math.random() > 0.55 ? 2 : 1;
+                    for (let i = 0; i < count; i++) spawnFruit();
                 }
-                handleSliceMove(e.clientX, e.clientY);
-            });
 
-            window.addEventListener('pointerup', () => {
-                isSlicing = false;
-                lastPointer = null;
-            });
+                const gravity = 0.24;
 
-            window.addEventListener('keydown', (e) => {
-                if (loginScreen.style.display === 'none') return;
-                if ((e.key === 'r' || e.key === 'R' || e.key === ' ') && gameState === 'GAMEOVER') {
-                    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
-                    e.preventDefault();
-                    resetGame();
-                }
-            });
+                // Draw & update whole fruits
+                fruits.forEach(f => {
+                    f.x += f.vx;
+                    f.y += f.vy;
+                    f.vy += gravity;
+                    f.rot += f.vrot;
 
-            window.addEventListener('resize', resize);
-            resize();
-
-            function drawFruit(fruit) {
-                ctx.save();
-                ctx.translate(fruit.x, fruit.y);
-                ctx.rotate(fruit.angle);
-
-                if (fruit.isBomb) {
-                    ctx.shadowColor = '#f43f5e';
-                    ctx.shadowBlur = 18;
-                    ctx.fillStyle = '#18181b';
-                    ctx.strokeStyle = '#f43f5e';
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.arc(0, 0, fruit.radius, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.stroke();
-
-                    ctx.fillStyle = '#fbbf24';
-                    ctx.beginPath();
-                    ctx.arc(fruit.radius * 0.65, -fruit.radius * 0.65, 6, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = '#f43f5e';
-                    ctx.font = '900 18px Inter, sans-serif';
+                    ctx.save();
+                    ctx.translate(f.x, f.y);
+                    ctx.rotate(f.rot);
+                    ctx.shadowBlur = 22;
+                    ctx.shadowColor = f.type.glow;
+                    ctx.font = `${f.r * 1.9}px serif`;
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText('✕', 0, 1);
-                } else {
-                    ctx.shadowColor = fruit.type.color;
-                    ctx.shadowBlur = 16;
-                    ctx.fillStyle = fruit.type.rind;
-                    ctx.beginPath();
-                    ctx.arc(0, 0, fruit.radius, 0, Math.PI * 2);
-                    ctx.fill();
+                    ctx.fillText(f.type.emoji, 0, 0);
+                    ctx.restore();
+                });
+                fruits = fruits.filter(f => !f.sliced && f.y < canvas.height + 120);
 
-                    ctx.fillStyle = fruit.type.color;
-                    ctx.beginPath();
-                    ctx.arc(0, 0, fruit.radius * 0.78, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-                    ctx.beginPath();
-                    ctx.arc(-fruit.radius * 0.28, -fruit.radius * 0.28, fruit.radius * 0.22, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-
-            function drawHalf(half) {
-                ctx.save();
-                ctx.translate(half.x, half.y);
-                ctx.rotate(half.angle);
-                ctx.globalAlpha = Math.max(0, Math.min(1, half.life));
-                ctx.shadowColor = half.color;
-                ctx.shadowBlur = 12;
-
-                const startA = half.side > 0 ? 0 : Math.PI;
-                const endA = half.side > 0 ? Math.PI : Math.PI * 2;
-
-                ctx.fillStyle = half.rind;
-                ctx.beginPath();
-                ctx.arc(0, 0, half.radius, startA, endA);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.fillStyle = half.color;
-                ctx.beginPath();
-                ctx.arc(0, 0, half.radius * 0.76, startA, endA);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-            }
-
-            function loop(now) {
-                const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-                lastTime = now;
-
-                if (loginScreen.style.display !== 'none' && window.innerWidth >= 1024) {
-                    ctx.clearRect(0, 0, width, height);
+                // Draw & update sliced halves
+                slices.forEach(s => {
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.vy += gravity * 1.15;
+                    s.rot += s.vrot;
+                    s.alpha -= 0.018;
 
                     ctx.save();
-                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
-                    ctx.lineWidth = 2;
-                    ctx.strokeRect(arenaLeft, 18, arenaRight - arenaLeft, height - 36);
-                    ctx.restore();
-
-                    if (gameState === 'RUNNING') {
-                        spawnTimer -= dt;
-                        if (spawnTimer <= 0) {
-                            spawnWave();
-                            spawnTimer = Math.max(0.75, 1.45 - Math.min(0.6, score / 600));
-                        }
-                    }
-
-                    const gravity = 640;
-                    const nextFruits = [];
-                    for (const f of fruits) {
-                        f.x += f.vx * dt;
-                        f.y += f.vy * dt;
-                        f.vy += gravity * dt;
-                        f.angle += f.spin * dt;
-
-                        if (f.sliced) continue;
-
-                        if (f.y - f.radius > height + 40 && f.vy > 0) {
-                            if (!f.isBomb && gameState === 'RUNNING') {
-                                lives -= 1;
-                                if (lives <= 0) {
-                                    lives = 0;
-                                    gameState = 'GAMEOVER';
-                                }
-                            }
-                            continue;
-                        }
-                        nextFruits.push(f);
-                        drawFruit(f);
-                    }
-                    fruits = nextFruits;
-
-                    const nextHalves = [];
-                    for (const h of halves) {
-                        h.x += h.vx * dt;
-                        h.y += h.vy * dt;
-                        h.vy += gravity * dt;
-                        h.angle += h.spin * dt;
-                        h.life -= dt;
-                        if (h.life > 0 && h.y < height + 90) {
-                            nextHalves.push(h);
-                            drawHalf(h);
-                        }
-                    }
-                    halves = nextHalves;
-
-                    const nextParticles = [];
-                    for (const p of particles) {
-                        p.x += p.vx * dt;
-                        p.y += p.vy * dt;
-                        p.vy += 280 * dt;
-                        p.life -= dt;
-                        if (p.life > 0) {
-                            nextParticles.push(p);
-                            ctx.save();
-                            ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-                            ctx.fillStyle = p.color;
-                            ctx.beginPath();
-                            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                            ctx.fill();
-                            ctx.restore();
-                        }
-                    }
-                    particles = nextParticles;
-
-                    bladeTrail = bladeTrail.filter((pt) => now - pt.time < 180);
-                    if (bladeTrail.length > 1) {
-                        ctx.save();
-                        ctx.lineCap = 'round';
-                        ctx.lineJoin = 'round';
-                        ctx.shadowColor = '#38bdf8';
-                        ctx.shadowBlur = 18;
-                        for (let i = 1; i < bladeTrail.length; i++) {
-                            const ratio = i / bladeTrail.length;
-                            ctx.strokeStyle = `rgba(56, 189, 248, ${ratio * 0.9})`;
-                            ctx.lineWidth = ratio * 9;
-                            ctx.beginPath();
-                            ctx.moveTo(bladeTrail[i - 1].x, bladeTrail[i - 1].y);
-                            ctx.lineTo(bladeTrail[i].x, bladeTrail[i].y);
-                            ctx.stroke();
-                        }
-                        ctx.restore();
-                    }
-
-                    ctx.save();
-                    const hudW = Math.min(540, arenaRight - arenaLeft - 24);
-                    ctx.fillStyle = 'rgba(15, 7, 34, 0.88)';
-                    ctx.strokeStyle = 'rgba(236, 72, 153, 0.78)';
+                    ctx.globalAlpha = Math.max(0, s.alpha);
+                    ctx.translate(s.x, s.y);
+                    ctx.rotate(s.rot);
                     ctx.beginPath();
-                    ctx.roundRect(arenaLeft + 12, 28, hudW, 44, 10);
-                    ctx.fill();
-                    ctx.stroke();
-
-                    ctx.fillStyle = '#f8fafc';
-                    ctx.font = '700 13px Inter, sans-serif';
-                    const hearts = '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 3 - lives));
-                    const stateMsg = gameState === 'GAMEOVER' ? 'GAME OVER • CLICK / R TO RESTART' : 'SWIPE TO SLICE • AVOID ✕';
-                    ctx.fillText(`FRUIT CUTTER  •  SCORE ${score}  •  BEST ${bestScore}  •  ${hearts}  •  ${stateMsg}`, arenaLeft + 26, 55);
+                    if (s.side === 'left') ctx.rect(-45, -45, 45, 90);
+                    else ctx.rect(0, -45, 45, 90);
+                    ctx.clip();
+                    ctx.font = '60px serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(s.type.emoji, 0, 0);
                     ctx.restore();
-                } else if (loginScreen.style.display !== 'none') {
-                    ctx.clearRect(0, 0, width, height);
+                });
+                slices = slices.filter(s => s.alpha > 0);
+
+                // Draw & update neon juice splash particles
+                juiceParticles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.14;
+                    p.alpha -= 0.025;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                });
+                juiceParticles = juiceParticles.filter(p => p.alpha > 0);
+
+                // Draw glowing katana blade trail
+                if (bladeTrail.length > 1) {
+                    ctx.save();
+                    ctx.lineCap = 'round';
+                    for (let i = 1; i < bladeTrail.length; i++) {
+                        const prev = bladeTrail[i - 1];
+                        const curr = bladeTrail[i];
+                        ctx.beginPath();
+                        ctx.moveTo(prev.x, prev.y);
+                        ctx.lineTo(curr.x, curr.y);
+                        ctx.strokeStyle = `rgba(0, 229, 255, ${curr.life})`;
+                        ctx.lineWidth = curr.life * 10;
+                        ctx.shadowBlur = 16;
+                        ctx.shadowColor = '#ff35b8';
+                        ctx.stroke();
+                    }
+                    ctx.restore();
                 }
+                bladeTrail.forEach(b => b.life -= 0.06);
+                bladeTrail = bladeTrail.filter(b => b.life > 0);
 
-                requestAnimationFrame(loop);
+                requestAnimationFrame(animate);
             }
-
-            requestAnimationFrame(loop);
-        }
+            animate();
+        });
     </script>
 </body>
 </html>
